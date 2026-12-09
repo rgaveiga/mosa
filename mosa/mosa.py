@@ -9,7 +9,6 @@ from numbers import Real
 from typing import Any, Sequence
 
 import numpy as np
-from numpy.random import choice, triangular, uniform
 from . import __version__
 from ._error import MOSAError
 from ._support import (
@@ -64,6 +63,8 @@ class Anneal:
         print(f" MULTI-OBJECTIVE SIMULATED ANNEALING (MOSA) {__version__}  ")
         print("--------------------------------------------------")
 
+        self._seed: int | None = None
+        self._rng = np.random.default_rng(self._seed)
         self._initemp: float | None = None
         self._initempset: bool = False
         self._autohightemp: bool = True
@@ -592,7 +593,7 @@ class Anneal:
                 if len(population[group]) == 1:
                     lstep[group] = 0
                 else:
-                    lstep[group] = choice(len(population[group]))
+                    lstep[group] = self._rng.choice(len(population[group]))
 
             if xnel[group] == 1 and insordelmove[group] == 0.0:
                 changemove[group] = 1.0
@@ -653,7 +654,7 @@ class Anneal:
 
                     if xnel[group] == 1:
                         if xsampling[group] == 0:
-                            m = choice(len(state.population))
+                            m = self._rng.choice(len(state.population))
                             state.solution = np.asarray(
                                 [state.population[m]], dtype=state.population.dtype
                             )
@@ -662,7 +663,11 @@ class Anneal:
                                 state.population = np.delete(state.population, m)
                         else:
                             state.solution = np.asarray(
-                                [uniform(xbounds[group][0], xbounds[group][1])],
+                                [
+                                    self._rng.uniform(
+                                        xbounds[group][0], xbounds[group][1]
+                                    )
+                                ],
                                 dtype=np.float64,
                             )
                     else:
@@ -670,14 +675,16 @@ class Anneal:
 
                         for _ in range(xnel[group]):
                             if xsampling[group] == 0:
-                                m = choice(len(state.population))
+                                m = self._rng.choice(len(state.population))
                                 values.append(state.population[m])
 
                                 if xdistinct[group]:
                                     state.population = np.delete(state.population, m)
                             else:
                                 values.append(
-                                    uniform(xbounds[group][0], xbounds[group][1])
+                                    self._rng.uniform(
+                                        xbounds[group][0], xbounds[group][1]
+                                    )
                                 )
 
                         state.solution = np.asarray(
@@ -806,13 +813,13 @@ class Anneal:
                 selstep = chosen = old = new = None
                 population_update: tuple[str, int | None, Any] | None = None
 
-                r = uniform(0.0, totlength)
+                r = self._rng.uniform(0.0, totlength)
 
                 for group in groups:
                     if r < sellength[group]:
                         break
 
-                r = uniform(
+                r = self._rng.uniform(
                     0.0, (changemove[group] + swapmove[group] + insordelmove[group])
                 )
 
@@ -824,7 +831,7 @@ class Anneal:
 
                 if r < changemove[group] or r >= (changemove[group] + swapmove[group]):
                     if xnel[group] > 1:
-                        old = choice(len(candidate))
+                        old = self._rng.choice(len(candidate))
 
                     if xsampling[group] == 0 and len(encoded_population) > 0:
                         for _ in range(MAX_FAILED):
@@ -832,7 +839,12 @@ class Anneal:
                                 new = 0
                             elif xstep[group] >= MIN_STEP_LENGTH:
                                 selstep = int(
-                                    round(triangular(-xstep[group], 0, xstep[group]), 0)
+                                    round(
+                                        self._rng.triangular(
+                                            -xstep[group], 0, xstep[group]
+                                        ),
+                                        0,
+                                    )
                                 )
                                 new = lstep[group] + selstep
 
@@ -841,7 +853,7 @@ class Anneal:
                                 elif new < 0:
                                     new += len(encoded_population)
                             else:
-                                new = choice(len(encoded_population))
+                                new = self._rng.choice(len(encoded_population))
 
                             if r >= changemove[group] or xdistinct[group]:
                                 break
@@ -899,10 +911,13 @@ class Anneal:
                     else:
                         if group in xincrement_count:
                             mc_step_increment = -float(xstep[group]) + (
-                                choice(xincrement_count[group]) * xincrement[group]
+                                self._rng.choice(xincrement_count[group])
+                                * xincrement[group]
                             )
                         else:
-                            mc_step_increment = uniform(-xstep[group], xstep[group])
+                            mc_step_increment = self._rng.uniform(
+                                -xstep[group], xstep[group]
+                            )
 
                         if xnel[group] == 1:
                             candidate += mc_step_increment
@@ -929,7 +944,7 @@ class Anneal:
                         candidate.sort()
                 elif r < (changemove[group] + swapmove[group]):
                     for _ in range(int(len(candidate) / 2)):
-                        chosen = choice(len(candidate), 2, False)
+                        chosen = self._rng.choice(len(candidate), 2, False)
 
                         if not state.equal(candidate[chosen[0]], candidate[chosen[1]]):
                             candidate[chosen[0]], candidate[chosen[1]] = (
@@ -955,7 +970,7 @@ class Anneal:
                     ) or len(candidate) >= maxnel[group]:
                         r = 1.0
                     else:
-                        r = uniform(0.0, 1.0)
+                        r = self._rng.uniform(0.0, 1.0)
 
                     if r < 0.5:
                         if xsampling[group] == 0:
@@ -965,7 +980,10 @@ class Anneal:
                                 population_update = ("remove", new, None)
                         else:
                             candidate = np.append(
-                                candidate, uniform(xbounds[group][0], xbounds[group][1])
+                                candidate,
+                                self._rng.uniform(
+                                    xbounds[group][0], xbounds[group][1]
+                                ),
                             )
 
                         if xsort[group]:
@@ -1007,7 +1025,7 @@ class Anneal:
                     assert reduced_delta is not None
                     reduced_delta_samples.append(reduced_delta)
 
-                if gamma == 1.0 or uniform(0.0, 1.0) < gamma:
+                if gamma == 1.0 or self._rng.uniform(0.0, 1.0) < gamma:
                     if xsampling[group] == 0 and new is not None:
                         lstep[group] = new
 
@@ -1770,16 +1788,16 @@ class Anneal:
                 if state.continuous:
                     lower, upper = sorted(state.population[:2])
                     state.solution = np.asarray(
-                        [uniform(lower, upper) for _ in range(count)],
+                        [self._rng.uniform(lower, upper) for _ in range(count)],
                         dtype=np.float64,
                     )
                 elif count == 1:
                     state.solution = np.asarray(
-                        [state.population[choice(len(state.population))]],
+                        [state.population[self._rng.choice(len(state.population))]],
                         dtype=state.population.dtype,
                     )
                 else:
-                    indices = choice(
+                    indices = self._rng.choice(
                         len(state.population),
                         size=count,
                         replace=not xdistinct.get(group, False),
@@ -2614,6 +2632,22 @@ class Anneal:
 
         self._archivefarr = new_archive_f_arr
         self._archivefcap = new_capacity
+
+    @property
+    def seed(self) -> int | None:
+        """Seed used by this Anneal instance's random number generator."""
+
+        return self._seed
+
+    @seed.setter
+    def seed(self, val: int | None) -> None:
+        if val is None or (
+            isinstance(val, (int, np.integer)) and not isinstance(val, bool)
+        ):
+            self._seed = None if val is None else int(val)
+            self._rng = np.random.default_rng(self._seed)
+        else:
+            raise MOSAError("Seed must be an integer or None!")
 
     @property
     def population(self) -> Population:
