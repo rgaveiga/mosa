@@ -54,7 +54,6 @@ def test_alloy_optimization_topsis_result() -> None:
     optimizer.set_opt_param("swap_move", Component=1.0)
     optimizer.set_opt_param("mc_step_size", Concentration=0.05)
     optimizer.adaptative_selection = True
-    optimizer.verbose = True
     optimizer.restart = False
 
     archives = []
@@ -153,7 +152,6 @@ def test_thief_in_the_treasure_room_topsis_result() -> None:
     ]
     optimizer.archive_size = 1000
     optimizer.maximum_archive_rejections = 1000
-    optimizer.verbose = True
     optimizer.set_opt_param("distinct_elements", Items=True)
     optimizer.set_opt_param("sort_elements", Items=True)
     optimizer.set_opt_param("mc_step_size", Items=50)

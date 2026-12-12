@@ -7,6 +7,7 @@ from numpy import float64, random
 
 from mosa import Anneal
 from mosa._error import MOSAError
+from .log_file import read_log
 
 
 @pytest.fixture(autouse=True)
@@ -290,7 +291,7 @@ def test_automatic_schedule_heats_when_t0_is_insufficient() -> None:
     assert anneal._initempset is False
 
 
-def test_sufficient_t0_and_explicit_temperature_schedules(capsys) -> None:
+def test_sufficient_t0_and_explicit_temperature_schedules() -> None:
     random.seed(11)
     automatic = _configured_anneal()
     automatic.auto_high_temperature = True
@@ -301,21 +302,19 @@ def test_sufficient_t0_and_explicit_temperature_schedules(capsys) -> None:
     explicit = _configured_anneal()
     explicit.initial_temperature = 7.5
     explicit.auto_high_temperature = True
-    explicit.verbose = True
     explicit.evolve(lambda X: (0.0,))
     assert explicit._temp == pytest.approx([7.5, 3.75, 1.875])
-    assert "Explicit initial temperature provided" not in capsys.readouterr().out
+    assert "Explicit initial temperature provided" not in read_log()
 
 
-def test_verbose_automatic_calibration_has_concise_status(capsys) -> None:
+def test_log_automatic_calibration_has_concise_status() -> None:
     random.seed(11)
     anneal = _configured_anneal()
     anneal.auto_high_temperature = True
-    anneal.verbose = True
 
     anneal.evolve(lambda X: (0.0,))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert (
         "Estimating initial high-temperature...\nDone!\n------\n"
         "Groups in the solution:\n======================\n"
@@ -519,7 +518,7 @@ def test_single_valid_calibration_result_uses_unit_scales() -> None:
 
 
 def test_automatic_weights_replace_configured_weights_and_are_printed(
-    capsys, monkeypatch
+    monkeypatch,
 ) -> None:
     anneal = _configured_anneal()
     anneal.number_of_runs_high_temperature_estimate = 2
@@ -541,7 +540,7 @@ def test_automatic_weights_replace_configured_weights_and_are_printed(
     assert anneal.initial_temperature == pytest.approx(10.0)
     assert anneal.objective_weights == pytest.approx([1.0, 0.1])
     assert observed_weights == [[1.0, 0.1]]
-    output = capsys.readouterr().out
+    output = read_log()
     assert "Objective weights: [1.0, 0.1]\n------" in output
     assert output.index("------\nObjective weights:") > output.index(
         "Maximum step size:"
@@ -557,7 +556,7 @@ def test_automatic_weights_replace_configured_weights_and_are_printed(
     ],
 )
 def test_manual_temperature_prints_effective_objective_weights(
-    configured_weights, expected_weights, capsys
+    configured_weights, expected_weights
 ) -> None:
     anneal = _configured_anneal()
     anneal.initial_temperature = 2.0
@@ -567,11 +566,11 @@ def test_manual_temperature_prints_effective_objective_weights(
 
     anneal.evolve(lambda X: (X, 2.0 * X))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert f"Objective weights: {expected_weights}\n------" in output
 
 
-def test_objective_weights_are_printed_after_groups_separator(capsys) -> None:
+def test_objective_weights_are_printed_after_groups_separator() -> None:
     anneal = Anneal()
     anneal.set_population(Component=list(range(26)), Concentration=(0.0, 0.1))
     anneal.set_group_params("Component", number_of_elements=2, distinct_elements=True)
@@ -586,7 +585,7 @@ def test_objective_weights_are_printed_after_groups_separator(capsys) -> None:
         lambda Component, Concentration: (float(sum(Component)), Concentration)
     )
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert "        Maximum step size: 13" in output
     assert "        Maximum step size: 0.05" in output
     assert "------\nObjective weights: [12.0, 458.0]\n------" in output

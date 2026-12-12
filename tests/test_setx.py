@@ -6,6 +6,7 @@ import pytest
 
 from mosa import Anneal
 from mosa._error import MOSAError
+from .log_file import read_log
 
 
 @pytest.fixture(autouse=True)
@@ -91,7 +92,7 @@ def test_setx_without_f_is_allowed_when_an_archive_exists() -> None:
     assert optimizer.archive == {"x": [{"X": 0.5}], "f": [[1.0]]}
 
 
-def test_evolve_uses_and_prints_initial_solution_from_setx(capsys) -> None:
+def test_evolve_uses_and_prints_initial_solution_from_setx() -> None:
     optimizer = Anneal()
     optimizer.set_population(X=[1, 2, 3, 4], Y=[1, 2, 3])
     optimizer.set_group_params("X", number_of_elements=2)
@@ -110,13 +111,13 @@ def test_evolve_uses_and_prints_initial_solution_from_setx(capsys) -> None:
 
     optimizer.evolve(objective)
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert evaluated[0] == initial_solution
     assert "Starting from the following initial solution:" in output
     assert "    X = [1, 3]\n    Y = 2" in output
 
 
-def test_evolve_prefers_archive_over_initial_solution_from_setx(capsys) -> None:
+def test_evolve_prefers_archive_over_initial_solution_from_setx() -> None:
     optimizer = Anneal()
     optimizer.set_population(X=[1, 2, 3])
     optimizer.archive = {"x": [{"X": 2}], "f": [[2.0]]}
@@ -127,7 +128,7 @@ def test_evolve_prefers_archive_over_initial_solution_from_setx(capsys) -> None:
 
     optimizer.evolve(lambda X: (float(X),))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert "Initial solution loaded from the archive..." in output
     assert "Starting from the following initial solution:" not in output
 
