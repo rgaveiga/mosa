@@ -4,10 +4,11 @@ import importlib
 
 import mosa
 import pytest
-from numpy import random
 
 from mosa._error import MOSAError
 from mosa._support import corana_step_length
+
+from .rng_proxy import RNGProxy
 
 mosa_module = importlib.import_module("mosa.mosa")
 
@@ -66,7 +67,7 @@ def test_corana_adapts_only_continuous_groups(monkeypatch) -> None:
     optimizer.number_of_iterations = 10
     optimizer.maximum_archive_rejections = 100
     optimizer.restart = False
-    random.seed(7)
+    optimizer.seed = 7
 
     optimizer.evolve(lambda Continuous, Discrete: (0.0,))
 
@@ -88,7 +89,7 @@ def test_disabling_corana_preserves_continuous_step_length(monkeypatch) -> None:
     optimizer.number_of_iterations = 5
     optimizer.maximum_archive_rejections = 100
     optimizer.restart = False
-    random.seed(7)
+    optimizer.seed = 7
 
     optimizer.evolve(lambda X: (0.0,))
 
@@ -147,21 +148,20 @@ def test_corana_silently_clamps_continuous_step(
 ) -> None:
     used_steps = []
     optimization_started = False
-    original_uniform = mosa_module.uniform
 
     def record_uniform(low, high, *args):
         if optimization_started and low == -high and high in (2.0, expected_step):
             used_steps.append(high)
-        return original_uniform(low, high, *args)
+        return optimizer._rng.rng.uniform(low, high, *args)
 
     def objective(X):
         nonlocal optimization_started
         optimization_started = True
         return (0.0,)
 
-    monkeypatch.setattr(mosa_module, "uniform", record_uniform)
     monkeypatch.setattr(mosa_module, "corana_step_length", lambda *args: adapted_step)
     optimizer = configured_continuous_optimizer()
+    optimizer._rng = RNGProxy(optimizer._rng, uniform=record_uniform)
     optimizer.initial_temperature = 1.0
     optimizer.adaptative_mc_step = True
     optimizer.number_of_temperatures = 2

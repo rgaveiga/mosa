@@ -8,6 +8,8 @@ import pytest
 
 from mosa._error import MOSAError
 
+from .rng_proxy import RNGProxy
+
 mosa_module = importlib.import_module("mosa.mosa")
 
 
@@ -146,8 +148,11 @@ def test_evolve_reports_reused_move_fraction_and_resets_counter(
 
     optimizer._Anneal__evaluate_solution(objective, {"X": 1})
     choices = iter((0, 0, 1, 1))
-    monkeypatch.setattr(mosa_module, "choice", lambda *args, **kwargs: next(choices))
-    monkeypatch.setattr(mosa_module, "uniform", lambda low, high, *args: high * 0.999)
+    optimizer._rng = RNGProxy(
+        optimizer._rng,
+        choice=lambda *args, **kwargs: next(choices),
+        uniform=lambda low, high, *args: high * 0.999,
+    )
 
     optimizer.evolve(objective)
 
