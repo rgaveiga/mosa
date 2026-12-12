@@ -19,7 +19,9 @@ Source: the corresponding property docstrings in `mosa/mosa.py`; alloy, Fonseca-
 | `group_selection_alpha` | `0.2` | EMA factor in [0, 1] for adaptive group selection |
 | `solution_cache` | `False` | Consider for expensive, repeatable objective evaluations |
 | `solution_cache_size` | `10000` | Positive integer cache limit |
-| `track_optimization_progress` | `False` | Record accepted values in `accepted_objective_values` |
+| `track_optimization_progress` | `False` | Record accepted values in `accepted_objective_values` (concatenated in run order for parallel runs) |
+| `seed` | `None` | Integer for reproducible runs; parallel-run seeds are spawned from it |
+| `number_of_parallel_runs` | `1` | Independent runs merged into one nondominated archive |
 
 When `auto_high_temperature` is enabled and `initial_temperature` was not assigned explicitly, calibration evaluates `number_of_runs_high_temperature_estimate` independently randomized complete solutions. These evaluations are additional objective calls before annealing. Invalid results are skipped; valid solutions enter the nondominated archive. For each objective, the first temperature uses the mean absolute difference between consecutive valid evaluations, rounded to the nearest integer with halves rounded up. The mean of those objective scales is rounded the same way; zero gives 1.0, and a positive value gives the next power of ten (for example, 1 or 5 gives 10.0; 15 or 60 gives 100.0). If every result is invalid, `evolve()` raises `MOSAError`; with only one valid result, the zero-difference fallback gives a temperature of 1.0. A later high-temperature stage may still be added according to `high_temperature_acceptance_threshold`.
 
@@ -29,6 +31,6 @@ Continuous `mc_step_size` defaults to range/10 and is clamped to [range/1000, ra
 
 `restart=True` uses the last retained solution, loading `archive_file` if needed. Configure the original population and compatible objective/group definitions before resuming. This is not an exact continuation of temperature or random-generator state. For an independent problem use a new `Anneal`, `restart=False`, and a new file path; disabling restart does not prevent output writes.
 
-`archive_save_interval=10` saves after the first completed temperature and at the interval when changed. Zero means save only at the end. `archive_file` defaults to `archive.json`. Keep independent runs in separate paths and capture each with `copyx()`.
+`archive_save_interval=10` saves after the first completed temperature and at the interval when changed. Zero means save only at the end. `archive_file` defaults to `archive.json`. Keep independent runs in separate paths and capture each with `copyx()`, or set `number_of_parallel_runs` so `evolve()` runs, saves (`archive_run<i>.json` for the default file) and merges them automatically. With `restart=True`, every parallel run starts from the main archive.
 
-For reproducible experiments seed `numpy.random` before each run; randomness in external simulators needs its own control. Keep cached objectives deterministic for a given solution. Progress contains accepted values, not every attempted evaluation, and adds memory cost.
+For reproducible experiments set `opt.seed` (an integer) before each run; randomness in external simulators needs its own control. Keep cached objectives deterministic for a given solution. Progress contains accepted values, not every attempted evaluation, and adds memory cost.

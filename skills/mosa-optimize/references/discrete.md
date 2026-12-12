@@ -73,4 +73,4 @@ opt.set_opt_param("mc_step_size", Concentration=0.05)
 
 The objective ranges scale acceptance decisions; they are not TOPSIS preference weights. With `adaptative_selection=True`, group-selection weights change as the run proceeds. Swapping components matters because their concentration coefficients differ.
 
-The notebook sets `restart=False`, reseeds NumPy with `1`, `2`, and `3`, assigns a distinct archive file for each run, and snapshots every result with `copyx()`. Use the `mosa-analyze` skill to merge those snapshots, plot the Pareto front, apply property thresholds, reduce candidates, compute statistics, or select a TOPSIS solution.
+The notebook sets `restart=False`, reseeds NumPy with `1`, `2`, and `3`, assigns a distinct archive file for each run, and snapshots every result with `copyx()`. Setting `opt.number_of_parallel_runs = 3` (and optionally `opt.seed`) performs equivalent runs in parallel with a single `evolve(fobj)` call and leaves the merged archive in `opt`. Use the `mosa-analyze` skill to merge those snapshots, plot the Pareto front, apply property thresholds, reduce candidates, compute statistics, or select a TOPSIS solution.

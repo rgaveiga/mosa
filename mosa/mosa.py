@@ -1,8 +1,13 @@
 """This module defines the `Anneal` class, which implements the MOSA algorithm."""
 
+import io
 import json
+import multiprocessing
 import os
+import pickle
+import sys
 import warnings
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import deepcopy
 from math import exp, floor, inf, isclose, isfinite, isinf, isnan, log10
 from numbers import Real
@@ -49,6 +54,19 @@ _GROUP_PARAMS = frozenset(
         "group_selection_weights",
     }
 )
+
+
+def _evolve_run(
+    optimizer: "Anneal", func: ObjectiveFunction
+) -> tuple[Archive, list[Number | ObjectiveValues]]:
+    """@private
+    Performs one of the parallel runs and returns its archive and accepted
+    objective values.
+    """
+
+    optimizer.evolve(func)
+
+    return optimizer.copyx(), optimizer.accepted_objective_values
 
 
 class Anneal:
@@ -109,6 +127,7 @@ class Anneal:
         self._trackoptprogress: bool = False
         self._f: list[Number | ObjectiveValues] = []
         self._verbose: bool = False
+        self._nparallel: int = 1
 
     def set_population(self, **groups: PopulationGroup) -> None:
         """
@@ -223,12 +242,20 @@ class Anneal:
         Continuous groups with multiple elements are passed as NumPy arrays.
         Discrete groups with multiple elements are passed as Python lists, and
         single-element groups are passed as scalar values.
-        """
 
-        print("--- BEGIN: Evolving a solution ---\n")
+        If `number_of_parallel_runs` is greater than one, independent runs are
+        performed in parallel and their archives are merged into a single
+        archive containing only non-dominated solutions.
+        """
 
         if not callable(func):
             raise MOSAError("A Python function must be provided!")
+
+        if self._nparallel > 1:
+            self.__evolve_parallel(func)
+            return
+
+        print("--- BEGIN: Evolving a solution ---\n")
 
         automatic_high_temperature = self._autohightemp and not self._initempset
         from_archive: bool = False
@@ -1217,6 +1244,133 @@ class Anneal:
         print_final_statistics()
         print("\n--- THE END ---")
         self.__remove_json_backup(self._archivefile)
+
+    def __evolve_parallel(self, func: ObjectiveFunction) -> None:
+        """
+        Performs independent optimization runs in parallel and merges their
+        archives.
+
+        Each run uses its own random seed, spawned from `seed`, and its own
+        archive file, whose name is the main archive file name with the suffix
+        '_run<i>'. When `restart` is `True`, all runs start from the main
+        archive. The merged archive is saved in the main archive file.
+
+        ### Parameters
+
+        `func`: objective function.
+        """
+
+        print(f"--- BEGIN: Evolving {self._nparallel} parallel runs ---\n")
+
+        if not self._population:
+            raise MOSAError("A population must be provided!")
+
+        if not self._restart:
+            print("Initializing an empty archive...")
+            self.__set_archive_data([], [])
+        elif len(self._archivex) == 0:
+            print(f"Trying to load the archive from file {self._archivefile}...")
+
+            if self.__load_archive_file(self._archivefile):
+                print(f"File {self._archivefile} found!")
+            else:
+                print(
+                    f"File {self._archivefile} not found or invalid! "
+                    "Initializing an empty archive..."
+                )
+
+        root, extension = os.path.splitext(self._archivefile)
+        seeds = np.random.SeedSequence(self._seed).spawn(self._nparallel)
+        runs: list[Anneal] = []
+
+        for i, seed_sequence in enumerate(seeds, start=1):
+            run = deepcopy(self)
+            run._nparallel = 1
+            run.seed = int(seed_sequence.generate_state(1)[0])
+            run._archivefile = f"{root}_run{i}{extension}"
+            run._restart = len(self._archivex) > 0
+            run._f = []
+            runs.append(run)
+
+        if self.__can_run_in_processes((runs[0], func)):
+            executor_class: type = ProcessPoolExecutor
+            print(f"Running {self._nparallel} optimizations in separate processes...")
+        else:
+            executor_class = ThreadPoolExecutor
+            warnings.warn(
+                "The objective function cannot be sent to other processes (e.g., "
+                "it is a lambda, a nested function, or was defined interactively). "
+                "Parallel runs will be performed in threads instead.",
+                UserWarning,
+                stacklevel=3,
+            )
+
+        with executor_class(max_workers=self._nparallel) as executor:
+            results = list(executor.map(_evolve_run, runs, [func] * len(runs)))
+
+        archives = [archive for archive, _ in results if len(archive["x"]) > 0]
+
+        for _, accepted_values in results:
+            self._f.extend(accepted_values)
+
+        print(f"Merging the archives of {self._nparallel} parallel runs...")
+
+        if len(archives) > 1:
+            merged = self.mergex(archives)
+        elif len(archives) == 1:
+            merged = self.prune_dominated(archives[0])
+        else:
+            merged = {"x": [], "f": []}
+
+        self.__set_archive_data(merged["x"], merged["f"])
+
+        if len(merged["x"]) > 0:
+            self.savex()
+
+        print(f"Number of solutions in the merged archive: {len(merged['x'])}")
+        print("\n--- THE END ---")
+
+    @staticmethod
+    def __can_run_in_processes(payload: Any) -> bool:
+        """
+        Checks whether the optimizer and the objective function can be sent to
+        worker processes.
+
+        ### Parameters
+
+        `payload`: objects to be sent to the worker processes.
+
+        ### Returns
+
+        `True`, if the payload can be used in worker processes, or `False`, if not.
+        """
+
+        start_method = (
+            multiprocessing.get_start_method(allow_none=True)
+            or multiprocessing.get_all_start_methods()[0]
+        )
+        interactive_main = start_method != "fork" and not hasattr(
+            sys.modules.get("__main__"), "__file__"
+        )
+        references_main = False
+
+        class _MainReferencePickler(pickle.Pickler):
+            def persistent_id(self, obj: Any) -> None:
+                nonlocal references_main
+
+                if (isinstance(obj, type) or callable(obj)) and getattr(
+                    obj, "__module__", None
+                ) == "__main__":
+                    references_main = True
+
+                return None
+
+        try:
+            _MainReferencePickler(io.BytesIO()).dump(payload)
+        except Exception:
+            return False
+
+        return not (interactive_main and references_main)
 
     def prune_dominated(self, xset: Archive | None = None) -> Archive:
         """
@@ -2635,7 +2789,11 @@ class Anneal:
 
     @property
     def seed(self) -> int | None:
-        """Seed used by this Anneal instance's random number generator."""
+        """
+        Seed used by this Anneal instance's random number generator.
+
+        With parallel runs, the seeds of the runs are spawned from it.
+        """
 
         return self._seed
 
@@ -3340,8 +3498,46 @@ class Anneal:
             raise MOSAError("Tracking or not optimization progress must be a boolean!")
 
     @property
+    def number_of_parallel_runs(self) -> int:
+        """
+        Number of independent optimization runs performed in parallel by
+        `evolve()`.
+
+        Each run starts from a different seed, spawned from `seed`, and saves
+        its own archive in a file named after `archive_file` with the suffix
+        '_run<i>' (e.g., 'archive_run1.json'). At the end, the archives are
+        merged, dominated solutions are removed, and the result is stored in
+        the main archive and saved in `archive_file`.
+
+        Runs are performed in separate processes when the objective function
+        can be sent to them, which requires it to be defined at module level in
+        an importable module (scripts using the 'spawn' start method must also
+        protect the entry point with `if __name__ == "__main__":`). Otherwise,
+        for example with lambdas, nested functions, or functions defined in a
+        Jupyter notebook on Windows or macOS, the runs are performed in threads
+        and a warning is issued.
+
+        The default is 1, meaning a single, sequential run.
+        """
+
+        return self._nparallel
+
+    @number_of_parallel_runs.setter
+    def number_of_parallel_runs(self, val: int) -> None:
+        if isinstance(val, int) and not isinstance(val, bool) and val > 0:
+            self._nparallel = val
+        else:
+            raise MOSAError(
+                "Number of parallel runs must be an integer greater than zero!"
+            )
+
+    @property
     def accepted_objective_values(self) -> list[Number | ObjectiveValues]:
-        """Accepted objective values over Monte Carlo iterations."""
+        """
+        Accepted objective values over Monte Carlo iterations.
+
+        With parallel runs, the values of each run are appended in run order.
+        """
 
         return self._f
 

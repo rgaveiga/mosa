@@ -117,6 +117,10 @@ The optimization process starts by calling the `mosa.mosa.Anneal.evolve` method:
 opt.evolve(fobj)
 ```
 
+Independent runs, each with its own random seed and archive, can be performed
+in parallel by setting `mosa.mosa.Anneal.number_of_parallel_runs`. At the end,
+their archives are merged into a single archive with non-dominated solutions only.
+
 The solutions to the problem are stored in the *archive*. After the optimization 
 process is finished, various operations can be performed on the archive, for 
 example, pruning dominated solutions that still remain using the 
@@ -148,6 +152,6 @@ can be solved with MOSA can be found in the Jupyter notebooks in the
 [examples](https://github.com/rgaveiga/mosa/tree/main/examples) directory.
 """
 
-__version__ = "1.3.6"
+__version__ = "1.4.0"
 
 from .mosa import Anneal
