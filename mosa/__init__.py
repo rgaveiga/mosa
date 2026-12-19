@@ -117,9 +117,11 @@ The optimization process starts by calling the `mosa.mosa.Anneal.evolve` method:
 opt.evolve(fobj)
 ```
 
-Only *Running...* and *Done! Check log file.* are printed on the screen. The 
-progress of the optimization is written to the *log* file in the current 
-directory.
+Only *Running... Check log file.* and *Done!* are printed on the screen. The
+progress of the optimization, including the random seed used, is written to the
+*log* file in the current directory. When `mosa.mosa.Anneal.restart` is `True`
+(the default), the messages of a new run are appended to the log file;
+otherwise, the log file is overwritten.
 
 Independent runs, each with its own random seed and archive, can be performed
 in parallel by setting `mosa.mosa.Anneal.number_of_parallel_runs`. At the end,

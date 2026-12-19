@@ -57,16 +57,19 @@ _GROUP_PARAMS = frozenset(
 
 
 def _evolve_run(
-    optimizer: "Anneal", func: ObjectiveFunction, log_file: str
-) -> tuple[Archive, list[Number | ObjectiveValues]]:
+    optimizer: "Anneal", func: ObjectiveFunction, log_file: str, append: bool
+) -> tuple[Archive, list[Number | ObjectiveValues], np.random.Generator]:
     """@private
     Performs one of the parallel runs, writing its messages to a log file, and
-    returns its archive and accepted objective values.
+    returns its archive, accepted objective values and random number generator,
+    whose state is kept so that the next call to evolve() continues from it.
     """
 
-    optimizer._Anneal__evolve_logged(func, log_file)  # type: ignore[attr-defined]
+    optimizer._Anneal__evolve_logged(  # type: ignore[attr-defined]
+        func, log_file, append
+    )
 
-    return optimizer.copyx(), optimizer.accepted_objective_values
+    return optimizer.copyx(), optimizer.accepted_objective_values, optimizer._rng
 
 
 class Anneal:
@@ -78,7 +81,8 @@ class Anneal:
         """
 
         self._seed: int | None = None
-        self._rng = np.random.default_rng(self._seed)
+        self._rngseed: int = self.__new_rng_seed(self._seed)
+        self._rng = np.random.default_rng(self._rngseed)
         self._initemp: float | None = None
         self._initempset: bool = False
         self._autohightemp: bool = True
@@ -125,6 +129,11 @@ class Anneal:
         self._log: TextIO | None = None
         self._logheader: list[str] = []
         self._nparallel: int = 1
+        self._parallelrngs: list[tuple[int, np.random.Generator]] | None = None
+
+        print("--------------------------------------------------")
+        print(f" MULTI-OBJECTIVE SIMULATED ANNEALING (MOSA) {__version__}  ")
+        print("--------------------------------------------------")
 
     def set_population(self, **groups: PopulationGroup) -> None:
         """
@@ -245,24 +254,27 @@ class Anneal:
         archive containing only non-dominated solutions.
 
         The optimization messages are written to a log file in the current
-        directory, which is overwritten at each call: 'log' for a single run,
-        or 'log1', 'log2', etc. for parallel runs. Only 'Running...' and
-        'Done! Check log file.' are printed on the screen.
+        directory: 'log' for a single run, or 'log1', 'log2', etc. for parallel
+        runs. If `restart` is `True`, the messages are appended to the existing
+        log file(s); otherwise, the log file(s) are overwritten. Only
+        'Running... Check log file(s).' and 'Done!' are printed on the screen.
         """
 
         if not callable(func):
             raise MOSAError("A Python function must be provided!")
 
-        print("Running...")
-
         if self._nparallel > 1:
+            print("Running... Check log files.")
             self.__evolve_parallel(func)
         else:
-            self.__evolve_logged(func, "log")
+            print("Running... Check log file.")
+            self.__evolve_logged(func, "log", self._restart)
 
-        print("Done! Check log file.")
+        print("Done!")
 
-    def __evolve_logged(self, func: ObjectiveFunction, log_file: str) -> None:
+    def __evolve_logged(
+        self, func: ObjectiveFunction, log_file: str, append: bool
+    ) -> None:
         """
         Performs a single optimization run, writing its messages to a log file.
 
@@ -271,17 +283,21 @@ class Anneal:
         `func`: objective function.
 
         `log_file`: name of the log file.
+
+        `append`: if `True`, the messages are appended to the log file;
+        otherwise, the log file is overwritten.
         """
 
-        with open(log_file, "w", encoding="utf-8") as stream:
+        separate = (
+            append and os.path.isfile(log_file) and os.path.getsize(log_file) > 0
+        )
+
+        with open(log_file, "a" if append else "w", encoding="utf-8") as stream:
             self._log = stream
 
             try:
-                self.__log("--------------------------------------------------")
-                self.__log(
-                    f" MULTI-OBJECTIVE SIMULATED ANNEALING (MOSA) {__version__}  "
-                )
-                self.__log("--------------------------------------------------")
+                if separate:
+                    self.__log()
 
                 for message in self._logheader:
                     self.__log(message)
@@ -289,6 +305,27 @@ class Anneal:
                 self.__evolve(func)
             finally:
                 self._log = None
+
+    @staticmethod
+    def __new_rng_seed(seed: int | None) -> int:
+        """
+        Returns the seed of the random number generator. If `seed` is `None`,
+        a seed is drawn from fresh OS entropy, so that it can be written to the
+        log file and the run can be reproduced.
+
+        ### Parameters
+
+        `seed`: seed set by the user, or `None`.
+
+        ### Returns
+
+        The seed to be used by the random number generator.
+        """
+
+        if seed is None:
+            return int(np.random.SeedSequence().generate_state(1)[0])
+
+        return seed
 
     def __log(self, message: str = "") -> None:
         """
@@ -315,6 +352,8 @@ class Anneal:
         """
 
         self.__log("--- BEGIN: Evolving a solution ---\n")
+        self.__log(f"Random seed: {self._rngseed}")
+        self.__log("------")
 
         automatic_high_temperature = self._autohightemp and not self._initempset
         from_archive: bool = False
@@ -1291,7 +1330,13 @@ class Anneal:
         '_run<i>'. When `restart` is `True`, all runs start from the main
         archive. The merged archive is saved in the main archive file.
 
-        The messages of the i-th run are written to the log file 'log<i>'.
+        The random number generators of the runs are kept between calls, so
+        that each subsequent call continues their random streams, as in a
+        single run. They are recreated if `seed` or the number of parallel runs
+        changes.
+
+        The messages of the i-th run are written to the log file 'log<i>',
+        appended to its previous contents when `restart` is `True`.
 
         ### Parameters
 
@@ -1320,13 +1365,33 @@ class Anneal:
                 )
 
         root, extension = os.path.splitext(self._archivefile)
-        seeds = np.random.SeedSequence(self._seed).spawn(self._nparallel)
+
+        if self._parallelrngs is None or len(self._parallelrngs) != self._nparallel:
+            # The generators of the runs are created on the first call and kept
+            # afterwards, so that each subsequent call continues their streams.
+            seeds = [
+                int(seed_sequence.generate_state(1)[0])
+                for seed_sequence in np.random.SeedSequence(self._rngseed).spawn(
+                    self._nparallel
+                )
+            ]
+            self._parallelrngs = [(seed, np.random.default_rng(seed)) for seed in seeds]
+
+        parallelrngs = self._parallelrngs
+        self._parallelrngs = None
         runs: list[Anneal] = []
 
-        for i, seed_sequence in enumerate(seeds, start=1):
-            run = deepcopy(self)
+        try:
+            template = deepcopy(self)
+        finally:
+            self._parallelrngs = parallelrngs
+
+        for i, (seed, rng) in enumerate(parallelrngs, start=1):
+            run = deepcopy(template)
             run._nparallel = 1
-            run.seed = int(seed_sequence.generate_state(1)[0])
+            run._seed = seed
+            run._rngseed = seed
+            run._rng = deepcopy(rng)
             run._archivefile = f"{root}_run{i}{extension}"
             run._restart = len(self._archivex) > 0
             run._f = []
@@ -1355,18 +1420,27 @@ class Anneal:
 
         for i, run in enumerate(runs, start=1):
             run._logheader = header + [
-                f"Parallel run {i} of {self._nparallel} (seed: {run.seed})",
+                f"Parallel run {i} of {self._nparallel}",
                 "------",
             ]
 
         with executor_class(max_workers=self._nparallel) as executor:
             results = list(
-                executor.map(_evolve_run, runs, [func] * len(runs), log_files)
+                executor.map(
+                    _evolve_run,
+                    runs,
+                    [func] * len(runs),
+                    log_files,
+                    [self._restart] * len(runs),
+                )
             )
 
-        archives = [archive for archive, _ in results if len(archive["x"]) > 0]
+        self._parallelrngs = [
+            (seed, rng) for (seed, _), (_, _, rng) in zip(parallelrngs, results)
+        ]
+        archives = [archive for archive, _, _ in results if len(archive["x"]) > 0]
 
-        for _, accepted_values in results:
+        for _, accepted_values, _ in results:
             self._f.extend(accepted_values)
 
         if len(archives) > 1:
@@ -2856,7 +2930,10 @@ class Anneal:
         """
         Seed used by this Anneal instance's random number generator.
 
-        With parallel runs, the seeds of the runs are spawned from it.
+        If `None` (the default), a seed is drawn from OS entropy and written to
+        the log file. With parallel runs, the seeds of the runs are spawned from
+        it. Subsequent calls to `evolve` continue the random stream(s) from
+        where the previous call stopped.
         """
 
         return self._seed
@@ -2867,7 +2944,9 @@ class Anneal:
             isinstance(val, (int, np.integer)) and not isinstance(val, bool)
         ):
             self._seed = None if val is None else int(val)
-            self._rng = np.random.default_rng(self._seed)
+            self._rngseed = self.__new_rng_seed(self._seed)
+            self._rng = np.random.default_rng(self._rngseed)
+            self._parallelrngs = None
         else:
             raise MOSAError("Seed must be an integer or None!")
 

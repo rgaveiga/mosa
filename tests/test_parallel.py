@@ -173,3 +173,44 @@ def test_parallel_runs_concatenate_accepted_objective_values() -> None:
 
     assert len(expected) > 0
     assert optimizer.accepted_objective_values == expected
+
+
+def test_subsequent_parallel_evolve_continues_random_streams() -> None:
+    optimizer = make_optimizer(2)
+    optimizer.track_optimization_progress = True
+
+    run_in_threads(optimizer)
+    run_in_threads(optimizer)
+
+    singles = []
+
+    for i, seed_sequence in enumerate(np.random.SeedSequence(7).spawn(2), start=1):
+        single = make_optimizer(1, seed=int(seed_sequence.generate_state(1)[0]))
+        single.track_optimization_progress = True
+        single.archive_file = f"single{i}.json"
+        singles.append(single)
+
+    expected = []
+
+    for _ in range(2):
+        for single in singles:
+            single._f = []
+            single.evolve(schaffer)
+            expected.extend(single.accepted_objective_values)
+
+    first_call = len(expected) // 2
+    assert expected[:first_call] != expected[first_call:]
+    assert optimizer.accepted_objective_values == expected
+
+
+def test_changing_seed_resets_parallel_random_streams() -> None:
+    optimizer = make_optimizer(2)
+    optimizer.track_optimization_progress = True
+    run_in_threads(optimizer)
+    first = list(optimizer.accepted_objective_values)
+
+    optimizer.seed = 7
+    optimizer._f = []
+    run_in_threads(optimizer)
+
+    assert optimizer.accepted_objective_values == first
