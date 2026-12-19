@@ -1,5 +1,7 @@
 """Tests for the log files written by Anneal.evolve()."""
 
+import re
+
 import pytest
 
 from mosa import Anneal, __version__
@@ -8,6 +10,13 @@ from .log_file import read_log
 
 SCREEN_OUTPUT = "Running... Check log file.\nDone!\n"
 PARALLEL_SCREEN_OUTPUT = "Running... Check log files.\nDone!\n"
+ELAPSED_TIME = re.compile(r"\nElapsed time: \d+\.\d{6} s\n")
+
+
+def without_elapsed_time(log: str) -> str:
+    """Removes the elapsed time lines, which differ between identical runs."""
+
+    return ELAPSED_TIME.sub("\n", log)
 
 
 @pytest.fixture(autouse=True)
@@ -64,7 +73,7 @@ def test_single_run_prints_only_status_and_logs_verbose_output(
     assert log.count("TEMPERATURE: ") == 3
     assert "Number of accepted moves:" in log
     assert "Total number of iterations: 60" in log
-    assert log.rstrip().endswith("--- THE END ---")
+    assert re.search(r"--- THE END ---\n\nElapsed time: \d+\.\d{6} s\n$", log)
 
 
 def test_log_file_is_overwritten_without_restart() -> None:
@@ -85,7 +94,11 @@ def test_log_file_is_appended_with_restart() -> None:
 
     log = read_log()
     assert log.count("--- BEGIN: Evolving a solution ---") == 2
-    assert "--- THE END ---\n\n--- BEGIN: Evolving a solution ---" in log
+    assert log.count("Elapsed time: ") == 2
+    assert re.search(
+        r"--- THE END ---\n\nElapsed time: [^\n]+\n\n--- BEGIN: Evolving a solution ---",
+        log,
+    )
 
 
 def test_unseeded_run_logs_the_seed_it_used() -> None:
@@ -100,7 +113,7 @@ def test_unseeded_run_logs_the_seed_it_used() -> None:
     replay.seed = seed
     replay.evolve(objective)
 
-    assert read_log() == first
+    assert without_elapsed_time(read_log()) == without_elapsed_time(first)
 
 
 def test_parallel_logs_are_appended_with_restart(tmp_path) -> None:
@@ -114,6 +127,7 @@ def test_parallel_logs_are_appended_with_restart(tmp_path) -> None:
         log = read_log(f"log{i}")
         assert log.count("--- BEGIN: Evolving 2 parallel runs ---") == 2
         assert log.count("--- BEGIN: Evolving a solution ---") == 2
+        assert log.count("Elapsed time: ") == 2
 
 
 def test_parallel_runs_write_one_log_per_run(tmp_path, capsys) -> None:
@@ -141,6 +155,7 @@ def test_parallel_runs_write_one_log_per_run(tmp_path, capsys) -> None:
         assert log.count("TEMPERATURE: ") == 3
         assert f"Number of solutions in the merged archive: {optimizer.sizex()}" in log
         assert "Merged archive saved in file archive.json." in log
+        assert ELAPSED_TIME.search(log.split("Merged archive saved")[1])
         seeds.add(log.split("Random seed: ")[1].split("\n")[0])
 
     assert len(seeds) == 3

@@ -6,6 +6,7 @@ import multiprocessing
 import os
 import pickle
 import sys
+import time
 import warnings
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import deepcopy
@@ -256,19 +257,30 @@ class Anneal:
         The optimization messages are written to a log file in the current
         directory: 'log' for a single run, or 'log1', 'log2', etc. for parallel
         runs. If `restart` is `True`, the messages are appended to the existing
-        log file(s); otherwise, the log file(s) are overwritten. Only
+        log file(s); otherwise, the log file(s) are overwritten. The wall-clock
+        time spent by `evolve()` is written at the end of each log file. Only
         'Running... Check log file(s).' and 'Done!' are printed on the screen.
         """
 
         if not callable(func):
             raise MOSAError("A Python function must be provided!")
 
+        start = time.perf_counter()
+
         if self._nparallel > 1:
             print("Running... Check log files.")
             self.__evolve_parallel(func)
+            log_files = [f"log{i}" for i in range(1, self._nparallel + 1)]
         else:
             print("Running... Check log file.")
             self.__evolve_logged(func, "log", self._restart)
+            log_files = ["log"]
+
+        elapsed = time.perf_counter() - start
+
+        for log_file in log_files:
+            with open(log_file, "a", encoding="utf-8") as stream:
+                stream.write(f"\nElapsed time: {elapsed:.6f} s\n")
 
         print("Done!")
 
