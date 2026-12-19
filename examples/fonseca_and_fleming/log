@@ -1,0 +1,3137 @@
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Trying to load the archive from file archive.json...
+File archive.json not found or invalid! Initializing an empty archive...
+Done!
+Initializing with a random solution from scratch...
+Done!
+------
+Estimating initial high-temperature...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    Number of archive updates: 8.
+    Fraction of archive updates in accepted moves: 0.040816.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.015152.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.010000.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 195.
+    Fraction of accepted moves: 0.975000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005128.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 191.
+    Fraction of accepted moves: 0.955000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005236.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 192.
+    Fraction of accepted moves: 0.960000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.020833.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 181.
+    Fraction of accepted moves: 0.905000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.016575.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 184.
+    Fraction of accepted moves: 0.920000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.010870.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 193.
+    Fraction of accepted moves: 0.965000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 195.
+    Fraction of accepted moves: 0.975000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005128.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 155.
+    Fraction of accepted moves: 0.775000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.045161.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 134.
+    Fraction of accepted moves: 0.670000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.037313.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 187.
+    Fraction of accepted moves: 0.935000.
+    No archive update.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 94.
+    Fraction of accepted moves: 0.470000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.074468.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 151.
+    Fraction of accepted moves: 0.755000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.013245.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 164.
+    Fraction of accepted moves: 0.820000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.018293.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 43.
+    Fraction of accepted moves: 0.215000.
+    Number of archive updates: 12.
+    Fraction of archive updates in accepted moves: 0.279070.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 52.
+    Fraction of accepted moves: 0.260000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.115385.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.195000.
+    No archive update.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 40.
+    Fraction of accepted moves: 0.200000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.075000.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.205000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.024390.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.190000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.105263.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.185000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.162162.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 29.
+    Fraction of accepted moves: 0.145000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.241379.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 25.
+    Fraction of accepted moves: 0.125000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.240000.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.041667.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.291667.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 22.
+    Fraction of accepted moves: 0.110000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.045455.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 19.
+    Fraction of accepted moves: 0.095000.
+    No archive update.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.095238.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 19.
+    Fraction of accepted moves: 0.095000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.052632.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    No archive update.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 10.
+    Fraction of accepted moves: 0.050000.
+    No archive update.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.166667.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.166667.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.714286.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.111111.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.400000.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.222222.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.857143.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.111111.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001997
+    No move accepted.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.750000.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.001310
+    No move accepted.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001061
+    No move accepted.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000860
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.000774
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000696
+    No move accepted.
+------
+TEMPERATURE: 0.000627
+    No move accepted.
+------
+TEMPERATURE: 0.000564
+    No move accepted.
+------
+TEMPERATURE: 0.000508
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000457
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000411
+    No move accepted.
+------
+TEMPERATURE: 0.000370
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000333
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000300
+    No move accepted.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000218
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000197
+    No move accepted.
+------
+TEMPERATURE: 0.000177
+    No move accepted.
+------
+TEMPERATURE: 0.000159
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000143
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000129
+    No move accepted.
+------
+TEMPERATURE: 0.000116
+    No move accepted.
+------
+TEMPERATURE: 0.000104
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000094
+    No move accepted.
+------
+TEMPERATURE: 0.000085
+    No move accepted.
+------
+TEMPERATURE: 0.000076
+    No move accepted.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    No move accepted.
+------
+TEMPERATURE: 0.000056
+    No move accepted.
+------
+TEMPERATURE: 0.000050
+    No move accepted.
+------
+TEMPERATURE: 0.000045
+    No move accepted.
+------
+TEMPERATURE: 0.000040
+    No move accepted.
+------
+TEMPERATURE: 0.000036
+    No move accepted.
+------
+TEMPERATURE: 0.000033
+    No move accepted.
+------
+TEMPERATURE: 0.000030
+    No move accepted.
+------
+Number of temperatures: 100
+Total number of iterations: 20000
+Total acceptance ratio: 0.206150
+
+--- THE END ---
+
+Elapsed time: 4.149987 s
+
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Restarting from a previous run...
+Done!
+Initial solution loaded from the archive...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.010204.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    No archive update.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 187.
+    Fraction of accepted moves: 0.935000.
+    No archive update.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 176.
+    Fraction of accepted moves: 0.880000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005682.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 195.
+    Fraction of accepted moves: 0.975000.
+    No archive update.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 199.
+    Fraction of accepted moves: 0.995000.
+    No archive update.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 189.
+    Fraction of accepted moves: 0.945000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005291.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 168.
+    Fraction of accepted moves: 0.840000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 160.
+    Fraction of accepted moves: 0.800000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.012500.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 165.
+    Fraction of accepted moves: 0.825000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.006061.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 187.
+    Fraction of accepted moves: 0.935000.
+    No archive update.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 109.
+    Fraction of accepted moves: 0.545000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.045872.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 145.
+    Fraction of accepted moves: 0.725000.
+    No archive update.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 148.
+    Fraction of accepted moves: 0.740000.
+    No archive update.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 90.
+    Fraction of accepted moves: 0.450000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.033333.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 154.
+    Fraction of accepted moves: 0.770000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.012987.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 172.
+    Fraction of accepted moves: 0.860000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005814.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 49.
+    Fraction of accepted moves: 0.245000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.102041.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 34.
+    Fraction of accepted moves: 0.170000.
+    Number of archive updates: 8.
+    Fraction of archive updates in accepted moves: 0.235294.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.175000.
+    Number of archive updates: 12.
+    Fraction of archive updates in accepted moves: 0.342857.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 30.
+    Fraction of accepted moves: 0.150000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.100000.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 30.
+    Fraction of accepted moves: 0.150000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.100000.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 27.
+    Fraction of accepted moves: 0.135000.
+    Number of archive updates: 11.
+    Fraction of archive updates in accepted moves: 0.407407.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 27.
+    Fraction of accepted moves: 0.135000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.148148.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 27.
+    Fraction of accepted moves: 0.135000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.074074.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.095238.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.115000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.217391.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.041667.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.272727.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 25.
+    Fraction of accepted moves: 0.125000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.080000.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.085000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.235294.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 20.
+    Fraction of accepted moves: 0.100000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.150000.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.085000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.411765.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.166667.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.071429.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.307692.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.181818.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.076923.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.181818.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.200000.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.400000.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.166667.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.666667.
+------
+TEMPERATURE: 0.001997
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001310
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.001061
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000860
+    No move accepted.
+------
+TEMPERATURE: 0.000774
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000696
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000627
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.000564
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000508
+    No move accepted.
+------
+TEMPERATURE: 0.000457
+    No move accepted.
+------
+TEMPERATURE: 0.000411
+    No move accepted.
+------
+TEMPERATURE: 0.000370
+    No move accepted.
+------
+TEMPERATURE: 0.000333
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000300
+    No move accepted.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    No move accepted.
+------
+TEMPERATURE: 0.000218
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000197
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000177
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000159
+    No move accepted.
+------
+TEMPERATURE: 0.000143
+    No move accepted.
+------
+TEMPERATURE: 0.000129
+    No move accepted.
+------
+TEMPERATURE: 0.000116
+    No move accepted.
+------
+TEMPERATURE: 0.000104
+    No move accepted.
+------
+TEMPERATURE: 0.000094
+    No move accepted.
+------
+TEMPERATURE: 0.000085
+    No move accepted.
+------
+TEMPERATURE: 0.000076
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000056
+    No move accepted.
+------
+TEMPERATURE: 0.000050
+    No move accepted.
+------
+TEMPERATURE: 0.000045
+    No move accepted.
+------
+TEMPERATURE: 0.000040
+    No move accepted.
+------
+TEMPERATURE: 0.000036
+    No move accepted.
+------
+TEMPERATURE: 0.000033
+    No move accepted.
+------
+TEMPERATURE: 0.000030
+    No move accepted.
+------
+Number of temperatures: 100
+Total number of iterations: 20000
+Total acceptance ratio: 0.202850
+
+--- THE END ---
+
+Elapsed time: 3.198010 s
+
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Restarting from a previous run...
+Done!
+Initial solution loaded from the archive...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 193.
+    Fraction of accepted moves: 0.965000.
+    No archive update.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 183.
+    Fraction of accepted moves: 0.915000.
+    No archive update.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 199.
+    Fraction of accepted moves: 0.995000.
+    No archive update.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    No archive update.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 191.
+    Fraction of accepted moves: 0.955000.
+    No archive update.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 188.
+    Fraction of accepted moves: 0.940000.
+    No archive update.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 172.
+    Fraction of accepted moves: 0.860000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.011628.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 193.
+    Fraction of accepted moves: 0.965000.
+    No archive update.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    No archive update.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 139.
+    Fraction of accepted moves: 0.695000.
+    No archive update.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 98.
+    Fraction of accepted moves: 0.490000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.040816.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 68.
+    Fraction of accepted moves: 0.340000.
+    Number of archive updates: 11.
+    Fraction of archive updates in accepted moves: 0.161765.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 57.
+    Fraction of accepted moves: 0.285000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.070175.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 52.
+    Fraction of accepted moves: 0.260000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.019231.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.175000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.057143.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 48.
+    Fraction of accepted moves: 0.240000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.041667.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.190000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.026316.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 52.
+    Fraction of accepted moves: 0.260000.
+    No archive update.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 26.
+    Fraction of accepted moves: 0.130000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.038462.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.195000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.076923.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 28.
+    Fraction of accepted moves: 0.140000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.071429.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 22.
+    Fraction of accepted moves: 0.110000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.045455.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    No archive update.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 25.
+    Fraction of accepted moves: 0.125000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.040000.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 20.
+    Fraction of accepted moves: 0.100000.
+    No archive update.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 19.
+    Fraction of accepted moves: 0.095000.
+    No archive update.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.055556.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    No archive update.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.250000.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.214286.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.230769.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.181818.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 15.
+    Fraction of accepted moves: 0.075000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.066667.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.083333.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    No archive update.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.285714.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.250000.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.001997
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    No archive update.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.001310
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001061
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000860
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000774
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000696
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000627
+    No move accepted.
+------
+TEMPERATURE: 0.000564
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000508
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000457
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000411
+    No move accepted.
+------
+TEMPERATURE: 0.000370
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.000333
+    No move accepted.
+------
+TEMPERATURE: 0.000300
+    No move accepted.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    No move accepted.
+------
+TEMPERATURE: 0.000218
+    No move accepted.
+------
+TEMPERATURE: 0.000197
+    No move accepted.
+------
+TEMPERATURE: 0.000177
+    No move accepted.
+------
+TEMPERATURE: 0.000159
+    No move accepted.
+------
+TEMPERATURE: 0.000143
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000129
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000116
+    No move accepted.
+------
+TEMPERATURE: 0.000104
+    No move accepted.
+------
+TEMPERATURE: 0.000094
+    No move accepted.
+------
+TEMPERATURE: 0.000085
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000076
+    No move accepted.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    No move accepted.
+------
+TEMPERATURE: 0.000056
+    No move accepted.
+------
+TEMPERATURE: 0.000050
+    No move accepted.
+------
+TEMPERATURE: 0.000045
+    No move accepted.
+------
+TEMPERATURE: 0.000040
+    No move accepted.
+------
+TEMPERATURE: 0.000036
+    No move accepted.
+------
+TEMPERATURE: 0.000033
+    No move accepted.
+------
+TEMPERATURE: 0.000030
+    No move accepted.
+------
+Number of temperatures: 100
+Total number of iterations: 20000
+Total acceptance ratio: 0.198850
+
+--- THE END ---
+
+Elapsed time: 3.177765 s
+
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Restarting from a previous run...
+Done!
+Initial solution loaded from the archive...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 189.
+    Fraction of accepted moves: 0.945000.
+    No archive update.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 195.
+    Fraction of accepted moves: 0.975000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.010256.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 199.
+    Fraction of accepted moves: 0.995000.
+    No archive update.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 191.
+    Fraction of accepted moves: 0.955000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005236.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 186.
+    Fraction of accepted moves: 0.930000.
+    No archive update.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 151.
+    Fraction of accepted moves: 0.755000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 173.
+    Fraction of accepted moves: 0.865000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005780.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 199.
+    Fraction of accepted moves: 0.995000.
+    No archive update.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 149.
+    Fraction of accepted moves: 0.745000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.006711.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 139.
+    Fraction of accepted moves: 0.695000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.007194.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 146.
+    Fraction of accepted moves: 0.730000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.006849.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 192.
+    Fraction of accepted moves: 0.960000.
+    No archive update.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 134.
+    Fraction of accepted moves: 0.670000.
+    No archive update.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 110.
+    Fraction of accepted moves: 0.550000.
+    No archive update.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 174.
+    Fraction of accepted moves: 0.870000.
+    No archive update.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 67.
+    Fraction of accepted moves: 0.335000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.059701.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 61.
+    Fraction of accepted moves: 0.305000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.032787.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 36.
+    Fraction of accepted moves: 0.180000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.027778.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 32.
+    Fraction of accepted moves: 0.160000.
+    No archive update.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.225000.
+    No archive update.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 32.
+    Fraction of accepted moves: 0.160000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.031250.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.115000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.043478.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 25.
+    Fraction of accepted moves: 0.125000.
+    No archive update.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 29.
+    Fraction of accepted moves: 0.145000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.068966.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.055556.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.291667.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.230769.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    No archive update.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.187500.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 22.
+    Fraction of accepted moves: 0.110000.
+    No archive update.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 15.
+    Fraction of accepted moves: 0.075000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.066667.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 20.
+    Fraction of accepted moves: 0.100000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.100000.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    No archive update.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.111111.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    No archive update.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.285714.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.400000.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.285714.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.001997
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.222222.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.001310
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.666667.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.001061
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000860
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.000774
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.000696
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000627
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000564
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.000508
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000457
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000411
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000370
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000333
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000300
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    No move accepted.
+------
+TEMPERATURE: 0.000218
+    No move accepted.
+------
+TEMPERATURE: 0.000197
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000177
+    No move accepted.
+------
+TEMPERATURE: 0.000159
+    No move accepted.
+------
+TEMPERATURE: 0.000143
+    No move accepted.
+------
+TEMPERATURE: 0.000129
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000116
+    No move accepted.
+------
+TEMPERATURE: 0.000104
+    No move accepted.
+------
+TEMPERATURE: 0.000094
+    No move accepted.
+------
+TEMPERATURE: 0.000085
+    No move accepted.
+------
+TEMPERATURE: 0.000076
+    No move accepted.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    Insertion in the archive consecutively rejected 5000 times!
+    Stoping at iteration 119...
+------
+Number of temperatures: 93
+Total number of iterations: 18520
+Total acceptance ratio: 0.227970
+
+--- THE END ---
+
+Elapsed time: 2.897306 s
+
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Restarting from a previous run...
+Done!
+Initial solution loaded from the archive...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    No archive update.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    No archive update.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 182.
+    Fraction of accepted moves: 0.910000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.021978.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 185.
+    Fraction of accepted moves: 0.925000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.010811.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    No archive update.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 188.
+    Fraction of accepted moves: 0.940000.
+    No archive update.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 196.
+    Fraction of accepted moves: 0.980000.
+    No archive update.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 189.
+    Fraction of accepted moves: 0.945000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005291.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 194.
+    Fraction of accepted moves: 0.970000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    No archive update.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 185.
+    Fraction of accepted moves: 0.925000.
+    No archive update.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 198.
+    Fraction of accepted moves: 0.990000.
+    No archive update.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 176.
+    Fraction of accepted moves: 0.880000.
+    No archive update.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 176.
+    Fraction of accepted moves: 0.880000.
+    No archive update.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 77.
+    Fraction of accepted moves: 0.385000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.025974.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 101.
+    Fraction of accepted moves: 0.505000.
+    No archive update.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 95.
+    Fraction of accepted moves: 0.475000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.010526.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 127.
+    Fraction of accepted moves: 0.635000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.031496.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 50.
+    Fraction of accepted moves: 0.250000.
+    No archive update.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 49.
+    Fraction of accepted moves: 0.245000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.020408.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 34.
+    Fraction of accepted moves: 0.170000.
+    No archive update.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 34.
+    Fraction of accepted moves: 0.170000.
+    No archive update.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.190000.
+    No archive update.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.115000.
+    No archive update.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 28.
+    Fraction of accepted moves: 0.140000.
+    Number of archive updates: 12.
+    Fraction of archive updates in accepted moves: 0.428571.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 40.
+    Fraction of accepted moves: 0.200000.
+    No archive update.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    No archive update.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 27.
+    Fraction of accepted moves: 0.135000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.074074.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.047619.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 25.
+    Fraction of accepted moves: 0.125000.
+    No archive update.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 22.
+    Fraction of accepted moves: 0.110000.
+    No archive update.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.085000.
+    No archive update.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.083333.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    No archive update.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.055556.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.062500.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    No archive update.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 15.
+    Fraction of accepted moves: 0.075000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.200000.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.071429.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.083333.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.090909.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    No archive update.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    No archive update.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.001997
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    No archive update.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.001310
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001061
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000860
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000774
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000696
+    No move accepted.
+------
+TEMPERATURE: 0.000627
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000564
+    No move accepted.
+------
+TEMPERATURE: 0.000508
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000457
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000411
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000370
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000333
+    No move accepted.
+------
+TEMPERATURE: 0.000300
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    No move accepted.
+------
+TEMPERATURE: 0.000218
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000197
+    No move accepted.
+------
+TEMPERATURE: 0.000177
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000159
+    No move accepted.
+------
+TEMPERATURE: 0.000143
+    No move accepted.
+------
+TEMPERATURE: 0.000129
+    No move accepted.
+------
+TEMPERATURE: 0.000116
+    No move accepted.
+------
+TEMPERATURE: 0.000104
+    No move accepted.
+------
+TEMPERATURE: 0.000094
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.500000.
+------
+TEMPERATURE: 0.000085
+    No move accepted.
+------
+TEMPERATURE: 0.000076
+    No move accepted.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    No move accepted.
+------
+TEMPERATURE: 0.000056
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000050
+    No move accepted.
+------
+TEMPERATURE: 0.000045
+    No move accepted.
+------
+TEMPERATURE: 0.000040
+    No move accepted.
+------
+TEMPERATURE: 0.000036
+    No move accepted.
+------
+TEMPERATURE: 0.000033
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000030
+    No move accepted.
+------
+Number of temperatures: 100
+Total number of iterations: 20000
+Total acceptance ratio: 0.207700
+
+--- THE END ---
+
+Elapsed time: 3.137101 s
+
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Restarting from a previous run...
+Done!
+Initial solution loaded from the archive...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-4.0,4.0)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 2.0
+        Step increment: 0.0002
+------
+Objective weights: [1.0, 1.0]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 190.
+    Fraction of accepted moves: 0.950000.
+    No archive update.
+------
+TEMPERATURE: 0.900000
+    Number of accepted moves: 185.
+    Fraction of accepted moves: 0.925000.
+    No archive update.
+------
+TEMPERATURE: 0.810000
+    Number of accepted moves: 194.
+    Fraction of accepted moves: 0.970000.
+    No archive update.
+------
+TEMPERATURE: 0.729000
+    Number of accepted moves: 185.
+    Fraction of accepted moves: 0.925000.
+    No archive update.
+------
+TEMPERATURE: 0.656100
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.590490
+    Number of accepted moves: 190.
+    Fraction of accepted moves: 0.950000.
+    No archive update.
+------
+TEMPERATURE: 0.531441
+    Number of accepted moves: 181.
+    Fraction of accepted moves: 0.905000.
+    No archive update.
+------
+TEMPERATURE: 0.478297
+    Number of accepted moves: 180.
+    Fraction of accepted moves: 0.900000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005556.
+------
+TEMPERATURE: 0.430467
+    Number of accepted moves: 194.
+    Fraction of accepted moves: 0.970000.
+    No archive update.
+------
+TEMPERATURE: 0.387420
+    Number of accepted moves: 197.
+    Fraction of accepted moves: 0.985000.
+    No archive update.
+------
+TEMPERATURE: 0.348678
+    Number of accepted moves: 169.
+    Fraction of accepted moves: 0.845000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.005917.
+------
+TEMPERATURE: 0.313811
+    Number of accepted moves: 200.
+    Fraction of accepted moves: 1.000000.
+    No archive update.
+------
+TEMPERATURE: 0.282430
+    Number of accepted moves: 192.
+    Fraction of accepted moves: 0.960000.
+    No archive update.
+------
+TEMPERATURE: 0.254187
+    Number of accepted moves: 169.
+    Fraction of accepted moves: 0.845000.
+    No archive update.
+------
+TEMPERATURE: 0.228768
+    Number of accepted moves: 169.
+    Fraction of accepted moves: 0.845000.
+    No archive update.
+------
+TEMPERATURE: 0.205891
+    Number of accepted moves: 102.
+    Fraction of accepted moves: 0.510000.
+    No archive update.
+------
+TEMPERATURE: 0.185302
+    Number of accepted moves: 111.
+    Fraction of accepted moves: 0.555000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.009009.
+------
+TEMPERATURE: 0.166772
+    Number of accepted moves: 92.
+    Fraction of accepted moves: 0.460000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.021739.
+------
+TEMPERATURE: 0.150095
+    Number of accepted moves: 80.
+    Fraction of accepted moves: 0.400000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.012500.
+------
+TEMPERATURE: 0.135085
+    Number of accepted moves: 50.
+    Fraction of accepted moves: 0.250000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.080000.
+------
+TEMPERATURE: 0.121577
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.205000.
+    No archive update.
+------
+TEMPERATURE: 0.109419
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.205000.
+    No archive update.
+------
+TEMPERATURE: 0.098477
+    Number of accepted moves: 42.
+    Fraction of accepted moves: 0.210000.
+    No archive update.
+------
+TEMPERATURE: 0.088629
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.175000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.028571.
+------
+TEMPERATURE: 0.079766
+    Number of accepted moves: 31.
+    Fraction of accepted moves: 0.155000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.032258.
+------
+TEMPERATURE: 0.071790
+    Number of accepted moves: 46.
+    Fraction of accepted moves: 0.230000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.021739.
+------
+TEMPERATURE: 0.064611
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.115000.
+    No archive update.
+------
+TEMPERATURE: 0.058150
+    Number of accepted moves: 26.
+    Fraction of accepted moves: 0.130000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.038462.
+------
+TEMPERATURE: 0.052335
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.090000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.166667.
+------
+TEMPERATURE: 0.047101
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.041667.
+------
+TEMPERATURE: 0.042391
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.041667.
+------
+TEMPERATURE: 0.038152
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.105000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.142857.
+------
+TEMPERATURE: 0.034337
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.085000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.058824.
+------
+TEMPERATURE: 0.030903
+    Number of accepted moves: 31.
+    Fraction of accepted moves: 0.155000.
+    No archive update.
+------
+TEMPERATURE: 0.027813
+    Number of accepted moves: 26.
+    Fraction of accepted moves: 0.130000.
+    No archive update.
+------
+TEMPERATURE: 0.025032
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.062500.
+------
+TEMPERATURE: 0.022528
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    No archive update.
+------
+TEMPERATURE: 0.020276
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.065000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.153846.
+------
+TEMPERATURE: 0.018248
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.070000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.071429.
+------
+TEMPERATURE: 0.016423
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.014781
+    Number of accepted moves: 16.
+    Fraction of accepted moves: 0.080000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.125000.
+------
+TEMPERATURE: 0.013303
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.011973
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    No archive update.
+------
+TEMPERATURE: 0.010775
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    No archive update.
+------
+TEMPERATURE: 0.009698
+    Number of accepted moves: 11.
+    Fraction of accepted moves: 0.055000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.090909.
+------
+TEMPERATURE: 0.008728
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.007855
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.007070
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.006363
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.005726
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.025000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.400000.
+------
+TEMPERATURE: 0.005154
+    Number of accepted moves: 9.
+    Fraction of accepted moves: 0.045000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.004638
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.857143.
+------
+TEMPERATURE: 0.004175
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.060000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.003757
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.003381
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.030000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.003043
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.250000.
+------
+TEMPERATURE: 0.002465
+    Number of accepted moves: 7.
+    Fraction of accepted moves: 0.035000.
+    No archive update.
+------
+TEMPERATURE: 0.002219
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.001997
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.001797
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.001617
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.001456
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001310
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    No archive update.
+------
+TEMPERATURE: 0.001179
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001061
+    No move accepted.
+------
+TEMPERATURE: 0.000955
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.015000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.333333.
+------
+TEMPERATURE: 0.000860
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000774
+    No move accepted.
+------
+TEMPERATURE: 0.000696
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000627
+    No move accepted.
+------
+TEMPERATURE: 0.000564
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    No archive update.
+------
+TEMPERATURE: 0.000508
+    No move accepted.
+------
+TEMPERATURE: 0.000457
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000411
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000370
+    No move accepted.
+------
+TEMPERATURE: 0.000333
+    No move accepted.
+------
+TEMPERATURE: 0.000300
+    No move accepted.
+------
+TEMPERATURE: 0.000270
+    No move accepted.
+------
+TEMPERATURE: 0.000243
+    No move accepted.
+------
+TEMPERATURE: 0.000218
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000197
+    No move accepted.
+------
+TEMPERATURE: 0.000177
+    No move accepted.
+------
+TEMPERATURE: 0.000159
+    No move accepted.
+------
+TEMPERATURE: 0.000143
+    No move accepted.
+------
+TEMPERATURE: 0.000129
+    No move accepted.
+------
+TEMPERATURE: 0.000116
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.005000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000104
+    No move accepted.
+------
+TEMPERATURE: 0.000094
+    No move accepted.
+------
+TEMPERATURE: 0.000085
+    No move accepted.
+------
+TEMPERATURE: 0.000076
+    No move accepted.
+------
+TEMPERATURE: 0.000069
+    No move accepted.
+------
+TEMPERATURE: 0.000062
+    No move accepted.
+------
+TEMPERATURE: 0.000056
+    No move accepted.
+------
+TEMPERATURE: 0.000050
+    No move accepted.
+------
+TEMPERATURE: 0.000045
+    No move accepted.
+------
+TEMPERATURE: 0.000040
+    No move accepted.
+------
+TEMPERATURE: 0.000036
+    No move accepted.
+------
+TEMPERATURE: 0.000033
+    No move accepted.
+------
+TEMPERATURE: 0.000030
+    No move accepted.
+------
+Number of temperatures: 100
+Total number of iterations: 20000
+Total acceptance ratio: 0.195000
+
+--- THE END ---
+
+Elapsed time: 3.229605 s

@@ -4,9 +4,10 @@ import importlib
 
 import mosa
 import pytest
-from numpy import random
 
 from mosa._error import MOSAError
+
+from .rng_proxy import RNGProxy
 
 mosa_module = importlib.import_module("mosa.mosa")
 
@@ -58,48 +59,48 @@ def test_mc_step_increment_api_and_validation() -> None:
         optimizer.set_opt_param("unknown_parameter", X=1)
 
 
-def test_default_continuous_change_uses_uniform(monkeypatch) -> None:
+def test_default_continuous_change_uses_uniform() -> None:
     optimizer = configured_optimizer()
     optimizer.initial_temperature = 1.0
+    optimizer.seed = 7
     calls = []
-    original_uniform = mosa_module.uniform
+    original_uniform = optimizer._rng.uniform
 
     def record_uniform(low, high, *args):
         calls.append((low, high))
         return original_uniform(low, high, *args)
 
-    monkeypatch.setattr(mosa_module, "uniform", record_uniform)
-    random.seed(7)
+    optimizer._rng = RNGProxy(optimizer._rng, uniform=record_uniform)
     optimizer.evolve(lambda X: (0.0,))
 
     assert calls.count((-0.5, 0.5)) == 3
 
 
-def test_exact_mc_step_increment_grid_includes_both_limits(monkeypatch) -> None:
+def test_exact_mc_step_increment_grid_includes_both_limits() -> None:
     optimizer = configured_optimizer()
     optimizer.initial_temperature = 1.0
     optimizer.mc_step_increment = {"X": 0.01}
+    optimizer.seed = 7
     selected = iter((0, 50, 100))
-    monkeypatch.setattr(mosa_module, "choice", lambda size, *args: next(selected))
+    optimizer._rng = RNGProxy(optimizer._rng, choice=lambda size, *args: next(selected))
     seen = []
 
     def objective(X):
         seen.append(X)
         return (0.0,)
 
-    random.seed(7)
     optimizer.evolve(objective)
 
     changes = [current - previous for previous, current in zip(seen, seen[1:])]
     assert changes == pytest.approx([-0.5, 0.0, 0.5])
 
 
-def test_non_divisible_increment_warns_and_excludes_upper_limit(monkeypatch) -> None:
+def test_non_divisible_increment_warns_and_excludes_upper_limit() -> None:
     optimizer = configured_optimizer()
     optimizer.initial_temperature = 1.0
     optimizer.number_of_iterations = 1
     optimizer.set_opt_param("mc_step_increment", X=0.3)
-    monkeypatch.setattr(mosa_module, "choice", lambda size, *args: size - 1)
+    optimizer._rng = RNGProxy(optimizer._rng, choice=lambda size, *args: size - 1)
     seen = []
 
     with pytest.warns(UserWarning, match="upper limit 0.5 will not be included"):
@@ -140,7 +141,7 @@ def test_mc_step_increment_disables_corana_for_its_group(monkeypatch) -> None:
     optimizer.number_of_iterations = 5
     optimizer.maximum_archive_rejections = 100
     optimizer.restart = False
-    random.seed(7)
+    optimizer.seed = 7
 
     optimizer.evolve(lambda Incremented, Adaptive: (0.0,))
 

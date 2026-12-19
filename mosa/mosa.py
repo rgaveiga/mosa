@@ -1,15 +1,20 @@
 """This module defines the `Anneal` class, which implements the MOSA algorithm."""
 
+import io
 import json
+import multiprocessing
 import os
+import pickle
+import sys
+import time
 import warnings
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import deepcopy
 from math import exp, floor, inf, isclose, isfinite, isinf, isnan, log10
 from numbers import Real
-from typing import Any, Sequence
+from typing import Any, Sequence, TextIO
 
 import numpy as np
-from numpy.random import choice, triangular, uniform
 from . import __version__
 from ._error import MOSAError
 from ._support import (
@@ -52,6 +57,22 @@ _GROUP_PARAMS = frozenset(
 )
 
 
+def _evolve_run(
+    optimizer: "Anneal", func: ObjectiveFunction, log_file: str, append: bool
+) -> tuple[Archive, list[Number | ObjectiveValues], np.random.Generator]:
+    """@private
+    Performs one of the parallel runs, writing its messages to a log file, and
+    returns its archive, accepted objective values and random number generator,
+    whose state is kept so that the next call to evolve() continues from it.
+    """
+
+    optimizer._Anneal__evolve_logged(  # type: ignore[attr-defined]
+        func, log_file, append
+    )
+
+    return optimizer.copyx(), optimizer.accepted_objective_values, optimizer._rng
+
+
 class Anneal:
     """This class implements the MOSA algorithm."""
 
@@ -60,10 +81,9 @@ class Anneal:
         Initializes object attributes.
         """
 
-        print("--------------------------------------------------")
-        print(f" MULTI-OBJECTIVE SIMULATED ANNEALING (MOSA) {__version__}  ")
-        print("--------------------------------------------------")
-
+        self._seed: int | None = None
+        self._rngseed: int = self.__new_rng_seed(self._seed)
+        self._rng = np.random.default_rng(self._rngseed)
         self._initemp: float | None = None
         self._initempset: bool = False
         self._autohightemp: bool = True
@@ -107,7 +127,14 @@ class Anneal:
         self._restart: bool = True
         self._trackoptprogress: bool = False
         self._f: list[Number | ObjectiveValues] = []
-        self._verbose: bool = False
+        self._log: TextIO | None = None
+        self._logheader: list[str] = []
+        self._nparallel: int = 1
+        self._parallelrngs: list[tuple[int, np.random.Generator]] | None = None
+
+        print("--------------------------------------------------")
+        print(f" MULTI-OBJECTIVE SIMULATED ANNEALING (MOSA) {__version__}  ")
+        print("--------------------------------------------------")
 
     def set_population(self, **groups: PopulationGroup) -> None:
         """
@@ -222,12 +249,123 @@ class Anneal:
         Continuous groups with multiple elements are passed as NumPy arrays.
         Discrete groups with multiple elements are passed as Python lists, and
         single-element groups are passed as scalar values.
-        """
 
-        print("--- BEGIN: Evolving a solution ---\n")
+        If `number_of_parallel_runs` is greater than one, independent runs are
+        performed in parallel and their archives are merged into a single
+        archive containing only non-dominated solutions.
+
+        The optimization messages are written to a log file in the current
+        directory: 'log' for a single run, or 'log1', 'log2', etc. for parallel
+        runs. If `restart` is `True`, the messages are appended to the existing
+        log file(s); otherwise, the log file(s) are overwritten. The wall-clock
+        time spent by `evolve()` is written at the end of each log file. Only
+        'Running... Check log file(s).' and 'Done!' are printed on the screen.
+        """
 
         if not callable(func):
             raise MOSAError("A Python function must be provided!")
+
+        start = time.perf_counter()
+
+        if self._nparallel > 1:
+            print("Running... Check log files.")
+            self.__evolve_parallel(func)
+            log_files = [f"log{i}" for i in range(1, self._nparallel + 1)]
+        else:
+            print("Running... Check log file.")
+            self.__evolve_logged(func, "log", self._restart)
+            log_files = ["log"]
+
+        elapsed = time.perf_counter() - start
+
+        for log_file in log_files:
+            with open(log_file, "a", encoding="utf-8") as stream:
+                stream.write(f"\nElapsed time: {elapsed:.6f} s\n")
+
+        print("Done!")
+
+    def __evolve_logged(
+        self, func: ObjectiveFunction, log_file: str, append: bool
+    ) -> None:
+        """
+        Performs a single optimization run, writing its messages to a log file.
+
+        ### Parameters
+
+        `func`: objective function.
+
+        `log_file`: name of the log file.
+
+        `append`: if `True`, the messages are appended to the log file;
+        otherwise, the log file is overwritten.
+        """
+
+        separate = (
+            append and os.path.isfile(log_file) and os.path.getsize(log_file) > 0
+        )
+
+        with open(log_file, "a" if append else "w", encoding="utf-8") as stream:
+            self._log = stream
+
+            try:
+                if separate:
+                    self.__log()
+
+                for message in self._logheader:
+                    self.__log(message)
+
+                self.__evolve(func)
+            finally:
+                self._log = None
+
+    @staticmethod
+    def __new_rng_seed(seed: int | None) -> int:
+        """
+        Returns the seed of the random number generator. If `seed` is `None`,
+        a seed is drawn from fresh OS entropy, so that it can be written to the
+        log file and the run can be reproduced.
+
+        ### Parameters
+
+        `seed`: seed set by the user, or `None`.
+
+        ### Returns
+
+        The seed to be used by the random number generator.
+        """
+
+        if seed is None:
+            return int(np.random.SeedSequence().generate_state(1)[0])
+
+        return seed
+
+    def __log(self, message: str = "") -> None:
+        """
+        Writes a message to the log file of the current run or, outside a run,
+        prints it on the screen.
+
+        ### Parameters
+
+        `message`: message to be written.
+        """
+
+        if self._log is None:
+            print(message)
+        else:
+            self._log.write(f"{message}\n")
+
+    def __evolve(self, func: ObjectiveFunction) -> None:
+        """
+        Performs a single optimization run of the objective function.
+
+        ### Parameters
+
+        `func`: objective function.
+        """
+
+        self.__log("--- BEGIN: Evolving a solution ---\n")
+        self.__log(f"Random seed: {self._rngseed}")
+        self.__log("------")
 
         automatic_high_temperature = self._autohightemp and not self._initempset
         from_archive: bool = False
@@ -280,9 +418,9 @@ class Anneal:
                 if total_number_of_iterations > 0
                 else 0.0
             )
-            print(f"Number of temperatures: {number_of_temperatures}")
-            print(f"Total number of iterations: {total_number_of_iterations}")
-            print(f"Total acceptance ratio: {acceptance_ratio:.6f}")
+            self.__log(f"Number of temperatures: {number_of_temperatures}")
+            self.__log(f"Total number of iterations: {total_number_of_iterations}")
+            self.__log(f"Total acceptance ratio: {acceptance_ratio:.6f}")
 
         def update_increment_count(group: str) -> None:
             interval_count = 2.0 * float(xstep[group]) / xincrement[group]
@@ -308,19 +446,21 @@ class Anneal:
 
         if self._restart:
             if len(self._archivex) == 0:
-                print(f"Trying to load the archive from file {self._archivefile}...")
+                self.__log(
+                    f"Trying to load the archive from file {self._archivefile}..."
+                )
 
                 if not self.__load_archive_file(self._archivefile):
-                    print(
+                    self.__log(
                         f"File {self._archivefile} not found or invalid! "
                         "Initializing an empty archive..."
                     )
                     self.__set_archive_data([], [])
                 else:
-                    print(f"File {self._archivefile} found!")
+                    self.__log(f"File {self._archivefile} found!")
 
             if len(self._archivex) > 0 and self._population:
-                print("Restarting from a previous run...")
+                self.__log("Restarting from a previous run...")
 
                 xcurr = deepcopy(self._archivex[-1])
                 fcurr = (
@@ -332,11 +472,11 @@ class Anneal:
                 }
                 from_archive = True
         else:
-            print("Initializing an empty archive...")
+            self.__log("Initializing an empty archive...")
 
             self.__set_archive_data([], [])
 
-        print("Done!")
+        self.__log("Done!")
 
         if population and xcurr:
             if set(population.keys()) == set(xcurr.keys()):
@@ -592,7 +732,7 @@ class Anneal:
                 if len(population[group]) == 1:
                     lstep[group] = 0
                 else:
-                    lstep[group] = choice(len(population[group]))
+                    lstep[group] = self._rng.choice(len(population[group]))
 
             if xnel[group] == 1 and insordelmove[group] == 0.0:
                 changemove[group] = 1.0
@@ -638,22 +778,22 @@ class Anneal:
             }
 
         if from_archive:
-            print("Initial solution loaded from the archive...")
+            self.__log("Initial solution loaded from the archive...")
         else:
             if from_initial_solution:
-                print("Starting from the following initial solution:")
+                self.__log("Starting from the following initial solution:")
 
                 for group, value in self._inix.items():
-                    print(f"    {group} = {value}")
+                    self.__log(f"    {group} = {value}")
             else:
-                print("Initializing with a random solution from scratch...")
+                self.__log("Initializing with a random solution from scratch...")
 
                 for group in groups:
                     state = self._groupstates[group]
 
                     if xnel[group] == 1:
                         if xsampling[group] == 0:
-                            m = choice(len(state.population))
+                            m = self._rng.choice(len(state.population))
                             state.solution = np.asarray(
                                 [state.population[m]], dtype=state.population.dtype
                             )
@@ -662,7 +802,11 @@ class Anneal:
                                 state.population = np.delete(state.population, m)
                         else:
                             state.solution = np.asarray(
-                                [uniform(xbounds[group][0], xbounds[group][1])],
+                                [
+                                    self._rng.uniform(
+                                        xbounds[group][0], xbounds[group][1]
+                                    )
+                                ],
                                 dtype=np.float64,
                             )
                     else:
@@ -670,14 +814,16 @@ class Anneal:
 
                         for _ in range(xnel[group]):
                             if xsampling[group] == 0:
-                                m = choice(len(state.population))
+                                m = self._rng.choice(len(state.population))
                                 values.append(state.population[m])
 
                                 if xdistinct[group]:
                                     state.population = np.delete(state.population, m)
                             else:
                                 values.append(
-                                    uniform(xbounds[group][0], xbounds[group][1])
+                                    self._rng.uniform(
+                                        xbounds[group][0], xbounds[group][1]
+                                    )
                                 )
 
                         state.solution = np.asarray(
@@ -708,11 +854,11 @@ class Anneal:
                 else:
                     self._f.append(fcurr)
 
-        print("Done!")
-        print("------")
+        self.__log("Done!")
+        self.__log("------")
 
         if automatic_high_temperature:
-            print("Estimating initial high-temperature...")
+            self.__log("Estimating initial high-temperature...")
 
             self._initemp = self.__estimate_initial_high_temperature(
                 func, population, xnel, xdistinct, xsort, len(fcurr) or None
@@ -734,8 +880,8 @@ class Anneal:
                 if self._trackoptprogress:
                     self._f.append(fcurr[0] if len(fcurr) == 1 else fcurr)
 
-            print("Done!")
-            print("------")
+            self.__log("Done!")
+            self.__log("------")
 
         if len(fcurr) == len(self._weight):
             weight = self._weight.copy()
@@ -744,15 +890,15 @@ class Anneal:
 
         self.__validate_calibration_weights(weight)
 
-        print("Groups in the solution:\n======================\n")
+        self.__log("Groups in the solution:\n======================\n")
         for group in groups:
             for message in group_messages[group]:
-                print(message)
-        print("------")
-        print(
+                self.__log(message)
+        self.__log("------")
+        self.__log(
             f"Objective weights: {[float(objective_weight) for objective_weight in weight]}"
         )
-        print("------")
+        self.__log("------")
 
         if self._initemp is None:
             raise MOSAError(
@@ -765,10 +911,6 @@ class Anneal:
             adapt_quality = {group: 0.0 for group in groups}
             adapt_max_deltas = np.zeros(len(fcurr), dtype=float)
 
-        if not self._verbose:
-            print(f"Starting at temperature: {self._temp[0]:.6f}")
-            print("Evolving solutions to the problem, please wait...")
-
         archive_dirty = updated == 1 or automatic_high_temperature
         self._nreused = 0
 
@@ -776,20 +918,17 @@ class Anneal:
             number_of_temperatures += 1
             collect_calibration = automatic_high_temperature and temperature_index == 1
             reduced_delta_samples: list[list[float]] = []
-            if self._verbose:
-                print(f"TEMPERATURE: {temp:.6f}")
-                curr_sel_prob = tuple(
-                    selweights[selected_group] / totlength for selected_group in groups
-                )
-                if curr_sel_prob != display_sel_prob:
-                    print("    Group selection probabilities:")
-                    for selected_group, selection_probability in zip(
-                        groups, curr_sel_prob
-                    ):
-                        print(
-                            f"        {selected_group}: " f"{selection_probability:.6f}"
-                        )
-                    display_sel_prob = curr_sel_prob
+            self.__log(f"TEMPERATURE: {temp:.6f}")
+            curr_sel_prob = tuple(
+                selweights[selected_group] / totlength for selected_group in groups
+            )
+            if curr_sel_prob != display_sel_prob:
+                self.__log("    Group selection probabilities:")
+                for selected_group, selection_probability in zip(groups, curr_sel_prob):
+                    self.__log(
+                        f"        {selected_group}: " f"{selection_probability:.6f}"
+                    )
+                display_sel_prob = curr_sel_prob
 
             nupdated = 0
             naccept = 0
@@ -806,13 +945,13 @@ class Anneal:
                 selstep = chosen = old = new = None
                 population_update: tuple[str, int | None, Any] | None = None
 
-                r = uniform(0.0, totlength)
+                r = self._rng.uniform(0.0, totlength)
 
                 for group in groups:
                     if r < sellength[group]:
                         break
 
-                r = uniform(
+                r = self._rng.uniform(
                     0.0, (changemove[group] + swapmove[group] + insordelmove[group])
                 )
 
@@ -824,7 +963,7 @@ class Anneal:
 
                 if r < changemove[group] or r >= (changemove[group] + swapmove[group]):
                     if xnel[group] > 1:
-                        old = choice(len(candidate))
+                        old = self._rng.choice(len(candidate))
 
                     if xsampling[group] == 0 and len(encoded_population) > 0:
                         for _ in range(MAX_FAILED):
@@ -832,7 +971,12 @@ class Anneal:
                                 new = 0
                             elif xstep[group] >= MIN_STEP_LENGTH:
                                 selstep = int(
-                                    round(triangular(-xstep[group], 0, xstep[group]), 0)
+                                    round(
+                                        self._rng.triangular(
+                                            -xstep[group], 0, xstep[group]
+                                        ),
+                                        0,
+                                    )
                                 )
                                 new = lstep[group] + selstep
 
@@ -841,7 +985,7 @@ class Anneal:
                                 elif new < 0:
                                     new += len(encoded_population)
                             else:
-                                new = choice(len(encoded_population))
+                                new = self._rng.choice(len(encoded_population))
 
                             if r >= changemove[group] or xdistinct[group]:
                                 break
@@ -865,12 +1009,11 @@ class Anneal:
                     elif swapmove[group] > 0.0 and xnel[group] > 1:
                         r = changemove[group]
                     else:
-                        if self._verbose:
-                            print(
-                                "    WARNING: It was not possible to find an element "
-                                f"in group '{group}' in the population to update the "
-                                f"solution at iteration {j}."
-                            )
+                        self.__log(
+                            "    WARNING: It was not possible to find an element "
+                            f"in group '{group}' in the population to update the "
+                            f"solution at iteration {j}."
+                        )
 
                         continue
 
@@ -899,10 +1042,13 @@ class Anneal:
                     else:
                         if group in xincrement_count:
                             mc_step_increment = -float(xstep[group]) + (
-                                choice(xincrement_count[group]) * xincrement[group]
+                                self._rng.choice(xincrement_count[group])
+                                * xincrement[group]
                             )
                         else:
-                            mc_step_increment = uniform(-xstep[group], xstep[group])
+                            mc_step_increment = self._rng.uniform(
+                                -xstep[group], xstep[group]
+                            )
 
                         if xnel[group] == 1:
                             candidate += mc_step_increment
@@ -929,7 +1075,7 @@ class Anneal:
                         candidate.sort()
                 elif r < (changemove[group] + swapmove[group]):
                     for _ in range(int(len(candidate) / 2)):
-                        chosen = choice(len(candidate), 2, False)
+                        chosen = self._rng.choice(len(candidate), 2, False)
 
                         if not state.equal(candidate[chosen[0]], candidate[chosen[1]]):
                             candidate[chosen[0]], candidate[chosen[1]] = (
@@ -939,12 +1085,11 @@ class Anneal:
 
                             break
                     else:
-                        if self._verbose:
-                            print(
-                                f"    WARNING: Failed {int(len(candidate)/2)} times to "
-                                f"find different elements in group '{group}' for "
-                                f"swapping at iteration {j}."
-                            )
+                        self.__log(
+                            f"    WARNING: Failed {int(len(candidate)/2)} times to "
+                            f"find different elements in group '{group}' for "
+                            f"swapping at iteration {j}."
+                        )
 
                         continue
                 else:
@@ -955,7 +1100,7 @@ class Anneal:
                     ) or len(candidate) >= maxnel[group]:
                         r = 1.0
                     else:
-                        r = uniform(0.0, 1.0)
+                        r = self._rng.uniform(0.0, 1.0)
 
                     if r < 0.5:
                         if xsampling[group] == 0:
@@ -965,7 +1110,8 @@ class Anneal:
                                 population_update = ("remove", new, None)
                         else:
                             candidate = np.append(
-                                candidate, uniform(xbounds[group][0], xbounds[group][1])
+                                candidate,
+                                self._rng.uniform(xbounds[group][0], xbounds[group][1]),
                             )
 
                         if xsort[group]:
@@ -1007,7 +1153,7 @@ class Anneal:
                     assert reduced_delta is not None
                     reduced_delta_samples.append(reduced_delta)
 
-                if gamma == 1.0 or uniform(0.0, 1.0) < gamma:
+                if gamma == 1.0 or self._rng.uniform(0.0, 1.0) < gamma:
                     if xsampling[group] == 0 and new is not None:
                         lstep[group] = new
 
@@ -1061,20 +1207,14 @@ class Anneal:
                         self._f.append(fcurr)
 
                 if narchivereject >= self._maxarchivereject:
-                    if self._verbose:
-                        print(
-                            f"    Insertion in the archive consecutively rejected {self._maxarchivereject} times!"
-                        )
-                        print(f"    Stoping at iteration {j}...")
-                    else:
-                        print(
-                            "Too many attempts to insert a solution in the archive failed!"
-                        )
-                        print(f"Stopping at temperature: {temp:.6f}")
+                    self.__log(
+                        f"    Insertion in the archive consecutively rejected {self._maxarchivereject} times!"
+                    )
+                    self.__log(f"    Stoping at iteration {j}...")
 
-                    print("------")
+                    self.__log("------")
                     print_final_statistics()
-                    print("\n--- THE END ---")
+                    self.__log("\n--- THE END ---")
 
                     if archive_dirty:
                         self.savex()
@@ -1100,24 +1240,20 @@ class Anneal:
                             high_temperature * self._decrease**i
                             for i in range(self._ntemp - 1)
                         ]
-                        if self._verbose:
-                            print(
-                                "    Estimated high temperature: "
-                                f"{high_temperature:.6e}"
-                            )
-                            print(
-                                "    Temperature scale factor: "
-                                f"{high_temperature / temp:.6f}"
-                            )
-                    elif (
-                        self._verbose and expected_acceptance < self._hightempaccthresh
-                    ):
-                        print(
+                        self.__log(
+                            "    Estimated high temperature: " f"{high_temperature:.6e}"
+                        )
+                        self.__log(
+                            "    Temperature scale factor: "
+                            f"{high_temperature / temp:.6f}"
+                        )
+                    elif expected_acceptance < self._hightempaccthresh:
+                        self.__log(
                             "    A higher calibrated stage cannot be executed "
                             "because only one temperature is configured."
                         )
-                elif self._verbose:
-                    print(
+                else:
+                    self.__log(
                         "    Automatic high-temperature calibration could not "
                         "estimate acceptance because no trial move was evaluated "
                         "at the initial temperature."
@@ -1162,28 +1298,29 @@ class Anneal:
                 )
             )
 
-            if self._verbose:
-                if naccept > 0:
-                    print(f"    Number of accepted moves: {naccept}.")
-                    print(f"    Fraction of accepted moves: {naccept/self._niter:.6f}.")
+            if naccept > 0:
+                self.__log(f"    Number of accepted moves: {naccept}.")
+                self.__log(
+                    f"    Fraction of accepted moves: {naccept/self._niter:.6f}."
+                )
 
-                    if nupdated > 0:
-                        print(f"    Number of archive updates: {nupdated}.")
-                        print(
-                            f"    Fraction of archive updates in accepted moves: {nupdated/naccept:.6f}."
-                        )
-                    else:
-                        print("    No archive update.")
-                else:
-                    print("    No move accepted.")
-
-                if self._xcache:
-                    print(
-                        "    Fraction of moves retrieved from cache or archive: "
-                        f"{self._nreused/self._niter:.6f}."
+                if nupdated > 0:
+                    self.__log(f"    Number of archive updates: {nupdated}.")
+                    self.__log(
+                        f"    Fraction of archive updates in accepted moves: {nupdated/naccept:.6f}."
                     )
+                else:
+                    self.__log("    No archive update.")
+            else:
+                self.__log("    No move accepted.")
 
-                print("------")
+            if self._xcache:
+                self.__log(
+                    "    Fraction of moves retrieved from cache or archive: "
+                    f"{self._nreused/self._niter:.6f}."
+                )
+
+            self.__log("------")
 
             self._nreused = 0
 
@@ -1191,14 +1328,199 @@ class Anneal:
                 self.savex()
                 archive_dirty = False
 
-        if not self._verbose:
-            print("Maximum number of temperatures reached!")
-            print(f"Stopping at temperature:  {temp:.6f}.")
-            print("------")
-
         print_final_statistics()
-        print("\n--- THE END ---")
+        self.__log("\n--- THE END ---")
         self.__remove_json_backup(self._archivefile)
+
+    def __evolve_parallel(self, func: ObjectiveFunction) -> None:
+        """
+        Performs independent optimization runs in parallel and merges their
+        archives.
+
+        Each run uses its own random seed, spawned from `seed`, and its own
+        archive file, whose name is the main archive file name with the suffix
+        '_run<i>'. When `restart` is `True`, all runs start from the main
+        archive. The merged archive is saved in the main archive file.
+
+        The random number generators of the runs are kept between calls, so
+        that each subsequent call continues their random streams, as in a
+        single run. They are recreated if `seed` or the number of parallel runs
+        changes.
+
+        The messages of the i-th run are written to the log file 'log<i>',
+        appended to its previous contents when `restart` is `True`.
+
+        ### Parameters
+
+        `func`: objective function.
+        """
+
+        if not self._population:
+            raise MOSAError("A population must be provided!")
+
+        header = [f"--- BEGIN: Evolving {self._nparallel} parallel runs ---\n"]
+
+        if not self._restart:
+            header.append("Initializing an empty archive...")
+            self.__set_archive_data([], [])
+        elif len(self._archivex) == 0:
+            header.append(
+                f"Trying to load the archive from file {self._archivefile}..."
+            )
+
+            if self.__load_archive_file(self._archivefile):
+                header.append(f"File {self._archivefile} found!")
+            else:
+                header.append(
+                    f"File {self._archivefile} not found or invalid! "
+                    "Initializing an empty archive..."
+                )
+
+        root, extension = os.path.splitext(self._archivefile)
+
+        if self._parallelrngs is None or len(self._parallelrngs) != self._nparallel:
+            # The generators of the runs are created on the first call and kept
+            # afterwards, so that each subsequent call continues their streams.
+            seeds = [
+                int(seed_sequence.generate_state(1)[0])
+                for seed_sequence in np.random.SeedSequence(self._rngseed).spawn(
+                    self._nparallel
+                )
+            ]
+            self._parallelrngs = [(seed, np.random.default_rng(seed)) for seed in seeds]
+
+        parallelrngs = self._parallelrngs
+        self._parallelrngs = None
+        runs: list[Anneal] = []
+
+        try:
+            template = deepcopy(self)
+        finally:
+            self._parallelrngs = parallelrngs
+
+        for i, (seed, rng) in enumerate(parallelrngs, start=1):
+            run = deepcopy(template)
+            run._nparallel = 1
+            run._seed = seed
+            run._rngseed = seed
+            run._rng = deepcopy(rng)
+            run._archivefile = f"{root}_run{i}{extension}"
+            run._restart = len(self._archivex) > 0
+            run._f = []
+            runs.append(run)
+
+        if self.__can_run_in_processes((runs[0], func)):
+            executor_class: type = ProcessPoolExecutor
+            header.append(
+                f"Running {self._nparallel} optimizations in separate processes..."
+            )
+        else:
+            executor_class = ThreadPoolExecutor
+            header.append(
+                f"Running {self._nparallel} optimizations in threads, because the "
+                "objective function cannot be sent to other processes..."
+            )
+            warnings.warn(
+                "The objective function cannot be sent to other processes (e.g., "
+                "it is a lambda, a nested function, or was defined interactively). "
+                "Parallel runs will be performed in threads instead.",
+                UserWarning,
+                stacklevel=3,
+            )
+
+        log_files = [f"log{i}" for i in range(1, self._nparallel + 1)]
+
+        for i, run in enumerate(runs, start=1):
+            run._logheader = header + [
+                f"Parallel run {i} of {self._nparallel}",
+                "------",
+            ]
+
+        with executor_class(max_workers=self._nparallel) as executor:
+            results = list(
+                executor.map(
+                    _evolve_run,
+                    runs,
+                    [func] * len(runs),
+                    log_files,
+                    [self._restart] * len(runs),
+                )
+            )
+
+        self._parallelrngs = [
+            (seed, rng) for (seed, _), (_, _, rng) in zip(parallelrngs, results)
+        ]
+        archives = [archive for archive, _, _ in results if len(archive["x"]) > 0]
+
+        for _, accepted_values, _ in results:
+            self._f.extend(accepted_values)
+
+        if len(archives) > 1:
+            merged = self.mergex(archives)
+        elif len(archives) == 1:
+            merged = self.prune_dominated(archives[0])
+        else:
+            merged = {"x": [], "f": []}
+
+        self.__set_archive_data(merged["x"], merged["f"])
+
+        if len(merged["x"]) > 0:
+            self.savex()
+            self.__remove_json_backup(self._archivefile)
+
+        summary = (
+            f"\nMerging the archives of {self._nparallel} parallel runs...\n"
+            f"Number of solutions in the merged archive: {len(merged['x'])}\n"
+        )
+
+        if len(merged["x"]) > 0:
+            summary += f"Merged archive saved in file {self._archivefile}.\n"
+
+        for log_file in log_files:
+            with open(log_file, "a", encoding="utf-8") as stream:
+                stream.write(summary)
+
+    @staticmethod
+    def __can_run_in_processes(payload: Any) -> bool:
+        """
+        Checks whether the optimizer and the objective function can be sent to
+        worker processes.
+
+        ### Parameters
+
+        `payload`: objects to be sent to the worker processes.
+
+        ### Returns
+
+        `True`, if the payload can be used in worker processes, or `False`, if not.
+        """
+
+        start_method = (
+            multiprocessing.get_start_method(allow_none=True)
+            or multiprocessing.get_all_start_methods()[0]
+        )
+        interactive_main = start_method != "fork" and not hasattr(
+            sys.modules.get("__main__"), "__file__"
+        )
+        references_main = False
+
+        class _MainReferencePickler(pickle.Pickler):
+            def persistent_id(self, obj: Any) -> None:
+                nonlocal references_main
+
+                if (isinstance(obj, type) or callable(obj)) and getattr(
+                    obj, "__module__", None
+                ) == "__main__":
+                    references_main = True
+
+                return None
+
+        try:
+            _MainReferencePickler(io.BytesIO()).dump(payload)
+        except Exception:
+            return False
+
+        return not (interactive_main and references_main)
 
     def prune_dominated(self, xset: Archive | None = None) -> Archive:
         """
@@ -1770,16 +2092,16 @@ class Anneal:
                 if state.continuous:
                     lower, upper = sorted(state.population[:2])
                     state.solution = np.asarray(
-                        [uniform(lower, upper) for _ in range(count)],
+                        [self._rng.uniform(lower, upper) for _ in range(count)],
                         dtype=np.float64,
                     )
                 elif count == 1:
                     state.solution = np.asarray(
-                        [state.population[choice(len(state.population))]],
+                        [state.population[self._rng.choice(len(state.population))]],
                         dtype=state.population.dtype,
                     )
                 else:
-                    indices = choice(
+                    indices = self._rng.choice(
                         len(state.population),
                         size=count,
                         replace=not xdistinct.get(group, False),
@@ -2479,7 +2801,7 @@ class Anneal:
                 continue
 
             if candidate != archive_file:
-                print(f"Recovered archive from backup file {candidate}.")
+                self.__log(f"Recovered archive from backup file {candidate}.")
 
             return True
 
@@ -2614,6 +2936,31 @@ class Anneal:
 
         self._archivefarr = new_archive_f_arr
         self._archivefcap = new_capacity
+
+    @property
+    def seed(self) -> int | None:
+        """
+        Seed used by this Anneal instance's random number generator.
+
+        If `None` (the default), a seed is drawn from OS entropy and written to
+        the log file. With parallel runs, the seeds of the runs are spawned from
+        it. Subsequent calls to `evolve` continue the random stream(s) from
+        where the previous call stopped.
+        """
+
+        return self._seed
+
+    @seed.setter
+    def seed(self, val: int | None) -> None:
+        if val is None or (
+            isinstance(val, (int, np.integer)) and not isinstance(val, bool)
+        ):
+            self._seed = None if val is None else int(val)
+            self._rngseed = self.__new_rng_seed(self._seed)
+            self._rng = np.random.default_rng(self._rngseed)
+            self._parallelrngs = None
+        else:
+            raise MOSAError("Seed must be an integer or None!")
 
     @property
     def population(self) -> Population:
@@ -3306,24 +3653,45 @@ class Anneal:
             raise MOSAError("Tracking or not optimization progress must be a boolean!")
 
     @property
-    def accepted_objective_values(self) -> list[Number | ObjectiveValues]:
-        """Accepted objective values over Monte Carlo iterations."""
+    def number_of_parallel_runs(self) -> int:
+        """
+        Number of independent optimization runs performed in parallel by
+        `evolve()`.
 
-        return self._f
+        Each run starts from a different seed, spawned from `seed`, and saves
+        its own archive in a file named after `archive_file` with the suffix
+        '_run<i>' (e.g., 'archive_run1.json'). At the end, the archives are
+        merged, dominated solutions are removed, and the result is stored in
+        the main archive and saved in `archive_file`.
+
+        Runs are performed in separate processes when the objective function
+        can be sent to them, which requires it to be defined at module level in
+        an importable module (scripts using the 'spawn' start method must also
+        protect the entry point with `if __name__ == "__main__":`). Otherwise,
+        for example with lambdas, nested functions, or functions defined in a
+        Jupyter notebook on Windows or macOS, the runs are performed in threads
+        and a warning is issued.
+
+        The default is 1, meaning a single, sequential run.
+        """
+
+        return self._nparallel
+
+    @number_of_parallel_runs.setter
+    def number_of_parallel_runs(self, val: int) -> None:
+        if isinstance(val, int) and not isinstance(val, bool) and val > 0:
+            self._nparallel = val
+        else:
+            raise MOSAError(
+                "Number of parallel runs must be an integer greater than zero!"
+            )
 
     @property
-    def verbose(self) -> bool:
+    def accepted_objective_values(self) -> list[Number | ObjectiveValues]:
         """
-        Displays verbose output.
+        Accepted objective values over Monte Carlo iterations.
 
-        The default is `False`.
+        With parallel runs, the values of each run are appended in run order.
         """
 
-        return self._verbose
-
-    @verbose.setter
-    def verbose(self, val: bool) -> None:
-        if isinstance(val, bool):
-            self._verbose = val
-        else:
-            raise MOSAError("Displaying or not verbose output must be a boolean!")
+        return self._f

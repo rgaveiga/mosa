@@ -11,6 +11,8 @@ from mosa._support import (
     _normalize_selection_weights,
 )
 
+from .log_file import read_log
+
 
 @pytest.fixture(autouse=True)
 def isolate_optimizer_files(tmp_path, monkeypatch):
@@ -82,7 +84,7 @@ def test_normalized_weights_apply_floor_when_probability_is_too_low() -> None:
     assert probabilities == pytest.approx([0.01, 0.99])
 
 
-def test_evolve_favors_group_that_changes_the_objective(capsys) -> None:
+def test_evolve_favors_group_that_changes_the_objective() -> None:
     np.random.seed(7)
     optimizer = mosa.Anneal()
     optimizer.set_population(Impact=(0.0, 1.0), Inert=(0.0, 1.0))
@@ -94,12 +96,11 @@ def test_evolve_favors_group_that_changes_the_objective(capsys) -> None:
     optimizer.archive_save_interval = 0
     optimizer.restart = False
     optimizer.adaptative_selection = True
-    optimizer.verbose = True
 
     optimizer.evolve(lambda Impact, Inert: (0.01 * Impact,))
 
     probabilities = optimizer.group_selection_weights
-    output = capsys.readouterr().out
+    output = read_log()
     assert sum(probabilities.values()) == pytest.approx(1.0)
     assert probabilities["Impact"] > probabilities["Inert"]
     assert probabilities["Inert"] >= 0.01
@@ -107,7 +108,7 @@ def test_evolve_favors_group_that_changes_the_objective(capsys) -> None:
     assert output.count("Selection probability: 0.500000") == 2
 
 
-def test_verbose_prints_normalized_probabilities_only_when_they_change(capsys) -> None:
+def test_log_prints_normalized_probabilities_only_when_they_change() -> None:
     optimizer = mosa.Anneal()
     optimizer.set_population(First=(0.0, 1.0), Second=(0.0, 1.0))
     optimizer.set_opt_param("group_selection_weights", First=1.0, Second=4.0)
@@ -116,18 +117,17 @@ def test_verbose_prints_normalized_probabilities_only_when_they_change(capsys) -
     optimizer.maximum_archive_rejections = 10_000
     optimizer.archive_save_interval = 0
     optimizer.restart = False
-    optimizer.verbose = True
 
     optimizer.evolve(lambda First, Second: (First + Second,))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert "Selection weight:" not in output
     assert output.count("Selection probability: 0.200000") == 1
     assert output.count("Selection probability: 0.800000") == 1
     assert "    Group selection probabilities:\n" not in output
 
 
-def test_verbose_does_not_repeat_unchanged_adaptative_probabilities(capsys) -> None:
+def test_log_does_not_repeat_unchanged_adaptative_probabilities() -> None:
     optimizer = mosa.Anneal()
     optimizer.set_population(First=(0.0, 1.0), Second=(0.0, 1.0))
     optimizer.number_of_temperatures = 2
@@ -136,10 +136,9 @@ def test_verbose_does_not_repeat_unchanged_adaptative_probabilities(capsys) -> N
     optimizer.archive_save_interval = 0
     optimizer.restart = False
     optimizer.adaptative_selection = True
-    optimizer.verbose = True
 
     optimizer.evolve(lambda First, Second: (0.0,))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert output.count("Selection probability: 0.500000") == 2
     assert "    Group selection probabilities:\n" not in output

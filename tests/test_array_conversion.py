@@ -4,6 +4,14 @@ import json
 
 import mosa
 import numpy as np
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def isolate_optimizer_files(tmp_path, monkeypatch):
+    """Keep optimizer persistence and log files isolated from the working tree."""
+
+    monkeypatch.chdir(tmp_path)
 
 
 def _configured_optimizer(archive_file) -> mosa.Anneal:

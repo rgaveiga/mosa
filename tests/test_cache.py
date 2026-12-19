@@ -8,6 +8,9 @@ import pytest
 
 from mosa._error import MOSAError
 
+from .rng_proxy import RNGProxy
+from .log_file import read_log
+
 mosa_module = importlib.import_module("mosa.mosa")
 
 
@@ -109,7 +112,7 @@ def test_solution_removed_from_archive_moves_to_cache() -> None:
     assert optimizer._cache == {"x": [{"X": 2}], "f": [[2.0]]}
 
 
-def test_cache_warns_when_a_continuous_group_has_no_increment(capsys) -> None:
+def test_cache_warns_when_a_continuous_group_has_no_increment() -> None:
     optimizer = mosa.Anneal()
     optimizer.solution_cache = True
     optimizer.set_population(X=(-1.0, 1.0))
@@ -120,14 +123,12 @@ def test_cache_warns_when_a_continuous_group_has_no_increment(capsys) -> None:
 
     optimizer.evolve(lambda X: (X * X,))
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert "no Monte Carlo step increment was set" in output
     assert "may prevent effective use of the cache" in output
 
 
-def test_evolve_reports_reused_move_fraction_and_resets_counter(
-    monkeypatch, capsys
-) -> None:
+def test_evolve_reports_reused_move_fraction_and_resets_counter(monkeypatch) -> None:
     optimizer = mosa.Anneal()
     optimizer.solution_cache = True
     optimizer.set_population(X=[0, 1])
@@ -136,7 +137,6 @@ def test_evolve_reports_reused_move_fraction_and_resets_counter(
     optimizer.number_of_iterations = 1
     optimizer.maximum_archive_rejections = 100
     optimizer.restart = False
-    optimizer.verbose = True
 
     calls = []
 
@@ -146,12 +146,15 @@ def test_evolve_reports_reused_move_fraction_and_resets_counter(
 
     optimizer._Anneal__evaluate_solution(objective, {"X": 1})
     choices = iter((0, 0, 1, 1))
-    monkeypatch.setattr(mosa_module, "choice", lambda *args, **kwargs: next(choices))
-    monkeypatch.setattr(mosa_module, "uniform", lambda low, high, *args: high * 0.999)
+    optimizer._rng = RNGProxy(
+        optimizer._rng,
+        choice=lambda *args, **kwargs: next(choices),
+        uniform=lambda low, high, *args: high * 0.999,
+    )
 
     optimizer.evolve(objective)
 
-    output = capsys.readouterr().out
+    output = read_log()
     assert (
         output.count("Fraction of moves retrieved from cache or archive: 1.000000.")
         == 2

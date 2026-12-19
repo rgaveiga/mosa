@@ -15,6 +15,8 @@ Use `from mosa import Anneal`. Requires the MOSA Python package. Match the insta
 - Set group options with `set_group_params("X", number_of_elements=3)` or `set_opt_param("number_of_elements", X=3)`. Set global options as properties.
 - `restart` defaults to `True`. For a fresh experiment set `restart=False` and choose an unused `archive_file`; `evolve(func)` writes JSON even with `archive_save_interval=0`.
 - `evolve` returns `None`; retrieve results with `copyx()`. Never edit `archive` directly.
+- Creating an `Anneal` object prints the MOSA version banner. `evolve` prints only `Running... Check log file(s).` and `Done!`; all progress (random seed, calibration, groups, objective weights, per-temperature acceptance and archive updates, stopping reason, final statistics) goes to `log` in the current directory, or `log1`, `log2`, ... for parallel runs. With `restart=True` (default) each `evolve` call appends to the existing log(s); with `restart=False` they are overwritten. There is no `verbose` property.
+- `number_of_parallel_runs` (default `1`) makes `evolve(func)` perform independent runs in parallel, each with a seed spawned from `seed` and its own `<archive_file stem>_run<i>.json`; their archives are merged and pruned into the main archive and `archive_file`. Repeated `evolve` calls on the same object continue each run's random stream, just as a single run continues its own. Processes are used when `func` is a module-level function in an importable module (guard scripts with `if __name__ == "__main__":`); lambdas, nested functions, or notebook functions on Windows/macOS fall back to threads with a `UserWarning`.
 
 Read only the relevant reference:
 
@@ -22,7 +24,7 @@ Read only the relevant reference:
 - [Discrete and mixed problems](references/discrete.md): permutations, variable-size subsets, alloy composition.
 - [Tuning](references/tuning.md): random initial-temperature calibration, objective scales, adaptive moves, caching and restart.
 
-Use small iteration budgets to check argument shapes and feasibility before a full run. Seed `numpy.random` when reproducibility is needed. Notebook schedules are examples, not universal defaults. Report the budget and observed results without claiming a guaranteed optimum.
+Use small iteration budgets to check argument shapes and feasibility before a full run. Set `opt.seed` when reproducibility is needed. Notebook schedules are examples, not universal defaults. Report the budget and observed results without claiming a guaranteed optimum.
 
 ## Analysis handoff
 
