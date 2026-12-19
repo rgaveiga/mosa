@@ -1,0 +1,103 @@
+--- BEGIN: Evolving 3 parallel runs ---
+
+Trying to load the archive from file archive.json...
+File archive.json not found or invalid! Initializing an empty archive...
+Running 3 optimizations in threads, because the objective function cannot be sent to other processes...
+Parallel run 1 of 3
+------
+--- BEGIN: Evolving a solution ---
+
+Random seed: 3757552657
+------
+Initializing an empty archive...
+Done!
+Initializing with a random solution from scratch...
+Done!
+------
+Estimating initial high-temperature...
+Done!
+------
+Groups in the solution:
+======================
+
+    Items:
+        Number of elements: 5
+        Sample space: discrete
+        Size of population group: 1000
+        Distinct elements: True
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 0.7
+            Insert or delete: 0.3
+        Maximum number of elements: 20
+        Sort values: True
+        Maximum step size: 50
+------
+Objective weights: [1.0, 0.01]
+------
+TEMPERATURE: 1000.000000
+    Estimated high temperature: 1.135247e+03
+    Temperature scale factor: 1.135247
+    Number of accepted moves: 1549.
+    Fraction of accepted moves: 0.774500.
+    Number of archive updates: 263.
+    Fraction of archive updates in accepted moves: 0.169787.
+    Fraction of moves retrieved from cache or archive: 0.007500.
+------
+TEMPERATURE: 1135.247231
+    Number of accepted moves: 1602.
+    Fraction of accepted moves: 0.801000.
+    Number of archive updates: 18.
+    Fraction of archive updates in accepted moves: 0.011236.
+    Fraction of moves retrieved from cache or archive: 0.005500.
+------
+TEMPERATURE: 1021.722507
+    Number of accepted moves: 1521.
+    Fraction of accepted moves: 0.760500.
+    Number of archive updates: 31.
+    Fraction of archive updates in accepted moves: 0.020381.
+    Fraction of moves retrieved from cache or archive: 0.003000.
+------
+TEMPERATURE: 919.550257
+    Number of accepted moves: 1462.
+    Fraction of accepted moves: 0.731000.
+    Number of archive updates: 9.
+    Fraction of archive updates in accepted moves: 0.006156.
+    Fraction of moves retrieved from cache or archive: 0.004500.
+------
+TEMPERATURE: 827.595231
+    Number of accepted moves: 1406.
+    Fraction of accepted moves: 0.703000.
+    Number of archive updates: 26.
+    Fraction of archive updates in accepted moves: 0.018492.
+    Fraction of moves retrieved from cache or archive: 0.003000.
+------
+TEMPERATURE: 744.835708
+    Number of accepted moves: 1344.
+    Fraction of accepted moves: 0.672000.
+    Number of archive updates: 17.
+    Fraction of archive updates in accepted moves: 0.012649.
+    Fraction of moves retrieved from cache or archive: 0.006500.
+------
+TEMPERATURE: 670.352137
+    Number of accepted moves: 1206.
+    Fraction of accepted moves: 0.603000.
+    Number of archive updates: 26.
+    Fraction of archive updates in accepted moves: 0.021559.
+    Fraction of moves retrieved from cache or archive: 0.004000.
+------
+TEMPERATURE: 603.316923
+    Insertion in the archive consecutively rejected 1000 times!
+    Stoping at iteration 681...
+------
+Number of temperatures: 8
+Total number of iterations: 14682
+Total acceptance ratio: 0.716183
+
+--- THE END ---
+
+Merging the archives of 3 parallel runs...
+Number of solutions in the merged archive: 161
+Merged archive saved in file archive.json.
+
+Elapsed time: 12.492901 s

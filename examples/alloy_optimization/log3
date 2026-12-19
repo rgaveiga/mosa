@@ -1,0 +1,612 @@
+--- BEGIN: Evolving 3 parallel runs ---
+
+Initializing an empty archive...
+Running 3 optimizations in threads, because the objective function cannot be sent to other processes...
+Parallel run 3 of 3
+------
+--- BEGIN: Evolving a solution ---
+
+Random seed: 3241444873
+------
+Initializing an empty archive...
+Done!
+Initializing with a random solution from scratch...
+Done!
+------
+Groups in the solution:
+======================
+
+    Component:
+        Number of elements: 2
+        Sample space: discrete
+        Size of population group: 26
+        Distinct elements: True
+        Selection probability: 0.200000
+        Trial move probabilities:
+            Change value: 0.5
+            Swap: 0.5
+        Sort values: False
+        Maximum step size: 13
+    Concentration:
+        Number of elements: 1
+        Sample space: continuous
+        Boundaries: (0.0,0.1)
+        Selection probability: 0.800000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 0.05
+------
+Objective weights: [12.955537587000997, 458.3101627235482]
+------
+TEMPERATURE: 1.000000
+    Number of accepted moves: 182.
+    Fraction of accepted moves: 0.910000.
+    Number of archive updates: 44.
+    Fraction of archive updates in accepted moves: 0.241758.
+------
+TEMPERATURE: 0.900000
+    Group selection probabilities:
+        Component: 0.589723
+        Concentration: 0.410277
+    Number of accepted moves: 173.
+    Fraction of accepted moves: 0.865000.
+    Number of archive updates: 14.
+    Fraction of archive updates in accepted moves: 0.080925.
+------
+TEMPERATURE: 0.810000
+    Group selection probabilities:
+        Component: 0.583062
+        Concentration: 0.416938
+    Number of accepted moves: 173.
+    Fraction of accepted moves: 0.865000.
+    Number of archive updates: 16.
+    Fraction of archive updates in accepted moves: 0.092486.
+------
+TEMPERATURE: 0.729000
+    Group selection probabilities:
+        Component: 0.581686
+        Concentration: 0.418314
+    Number of accepted moves: 169.
+    Fraction of accepted moves: 0.845000.
+    Number of archive updates: 40.
+    Fraction of archive updates in accepted moves: 0.236686.
+------
+TEMPERATURE: 0.656100
+    Group selection probabilities:
+        Component: 0.606241
+        Concentration: 0.393759
+    Number of accepted moves: 157.
+    Fraction of accepted moves: 0.785000.
+    Number of archive updates: 18.
+    Fraction of archive updates in accepted moves: 0.114650.
+------
+TEMPERATURE: 0.590490
+    Group selection probabilities:
+        Component: 0.580649
+        Concentration: 0.419351
+    Number of accepted moves: 156.
+    Fraction of accepted moves: 0.780000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.012821.
+------
+TEMPERATURE: 0.531441
+    Group selection probabilities:
+        Component: 0.622190
+        Concentration: 0.377810
+    Number of accepted moves: 159.
+    Fraction of accepted moves: 0.795000.
+    Number of archive updates: 20.
+    Fraction of archive updates in accepted moves: 0.125786.
+------
+TEMPERATURE: 0.478297
+    Group selection probabilities:
+        Component: 0.605286
+        Concentration: 0.394714
+    Number of accepted moves: 144.
+    Fraction of accepted moves: 0.720000.
+    Number of archive updates: 8.
+    Fraction of archive updates in accepted moves: 0.055556.
+------
+TEMPERATURE: 0.430467
+    Group selection probabilities:
+        Component: 0.601939
+        Concentration: 0.398061
+    Number of accepted moves: 132.
+    Fraction of accepted moves: 0.660000.
+    Number of archive updates: 9.
+    Fraction of archive updates in accepted moves: 0.068182.
+------
+TEMPERATURE: 0.387420
+    Group selection probabilities:
+        Component: 0.652267
+        Concentration: 0.347733
+    Number of accepted moves: 124.
+    Fraction of accepted moves: 0.620000.
+    Number of archive updates: 18.
+    Fraction of archive updates in accepted moves: 0.145161.
+------
+TEMPERATURE: 0.348678
+    Group selection probabilities:
+        Component: 0.571982
+        Concentration: 0.428018
+    Number of accepted moves: 140.
+    Fraction of accepted moves: 0.700000.
+    No archive update.
+------
+TEMPERATURE: 0.313811
+    Group selection probabilities:
+        Component: 0.558506
+        Concentration: 0.441494
+    Number of accepted moves: 132.
+    Fraction of accepted moves: 0.660000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.045455.
+------
+TEMPERATURE: 0.282430
+    Group selection probabilities:
+        Component: 0.546986
+        Concentration: 0.453014
+    Number of accepted moves: 137.
+    Fraction of accepted moves: 0.685000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.014599.
+------
+TEMPERATURE: 0.254187
+    Group selection probabilities:
+        Component: 0.673685
+        Concentration: 0.326315
+    Number of accepted moves: 126.
+    Fraction of accepted moves: 0.630000.
+    Number of archive updates: 23.
+    Fraction of archive updates in accepted moves: 0.182540.
+------
+TEMPERATURE: 0.228768
+    Group selection probabilities:
+        Component: 0.565441
+        Concentration: 0.434559
+    Number of accepted moves: 108.
+    Fraction of accepted moves: 0.540000.
+    Number of archive updates: 42.
+    Fraction of archive updates in accepted moves: 0.388889.
+------
+TEMPERATURE: 0.205891
+    Group selection probabilities:
+        Component: 0.550670
+        Concentration: 0.449330
+    Number of accepted moves: 111.
+    Fraction of accepted moves: 0.555000.
+    Number of archive updates: 10.
+    Fraction of archive updates in accepted moves: 0.090090.
+------
+TEMPERATURE: 0.185302
+    Group selection probabilities:
+        Component: 0.716973
+        Concentration: 0.283027
+    Number of accepted moves: 105.
+    Fraction of accepted moves: 0.525000.
+    Number of archive updates: 7.
+    Fraction of archive updates in accepted moves: 0.066667.
+------
+TEMPERATURE: 0.166772
+    Group selection probabilities:
+        Component: 0.575764
+        Concentration: 0.424236
+    Number of accepted moves: 116.
+    Fraction of accepted moves: 0.580000.
+    Number of archive updates: 21.
+    Fraction of archive updates in accepted moves: 0.181034.
+------
+TEMPERATURE: 0.150095
+    Group selection probabilities:
+        Component: 0.670519
+        Concentration: 0.329481
+    Number of accepted moves: 97.
+    Fraction of accepted moves: 0.485000.
+    Number of archive updates: 6.
+    Fraction of archive updates in accepted moves: 0.061856.
+------
+TEMPERATURE: 0.135085
+    Group selection probabilities:
+        Component: 0.649132
+        Concentration: 0.350868
+    Number of accepted moves: 106.
+    Fraction of accepted moves: 0.530000.
+    Number of archive updates: 22.
+    Fraction of archive updates in accepted moves: 0.207547.
+------
+TEMPERATURE: 0.121577
+    Group selection probabilities:
+        Component: 0.648037
+        Concentration: 0.351963
+    Number of accepted moves: 96.
+    Fraction of accepted moves: 0.480000.
+    Number of archive updates: 26.
+    Fraction of archive updates in accepted moves: 0.270833.
+------
+TEMPERATURE: 0.109419
+    Group selection probabilities:
+        Component: 0.540341
+        Concentration: 0.459659
+    Number of accepted moves: 104.
+    Fraction of accepted moves: 0.520000.
+    Number of archive updates: 24.
+    Fraction of archive updates in accepted moves: 0.230769.
+------
+TEMPERATURE: 0.098477
+    Group selection probabilities:
+        Component: 0.525290
+        Concentration: 0.474710
+    Number of accepted moves: 103.
+    Fraction of accepted moves: 0.515000.
+    Number of archive updates: 24.
+    Fraction of archive updates in accepted moves: 0.233010.
+------
+TEMPERATURE: 0.088629
+    Group selection probabilities:
+        Component: 0.533994
+        Concentration: 0.466006
+    Number of accepted moves: 114.
+    Fraction of accepted moves: 0.570000.
+    Number of archive updates: 33.
+    Fraction of archive updates in accepted moves: 0.289474.
+------
+TEMPERATURE: 0.079766
+    Group selection probabilities:
+        Component: 0.562743
+        Concentration: 0.437257
+    Number of accepted moves: 96.
+    Fraction of accepted moves: 0.480000.
+    No archive update.
+------
+TEMPERATURE: 0.071790
+    Group selection probabilities:
+        Component: 0.512954
+        Concentration: 0.487046
+    Number of accepted moves: 118.
+    Fraction of accepted moves: 0.590000.
+    Number of archive updates: 27.
+    Fraction of archive updates in accepted moves: 0.228814.
+------
+TEMPERATURE: 0.064611
+    Group selection probabilities:
+        Component: 0.625496
+        Concentration: 0.374504
+    Number of accepted moves: 80.
+    Fraction of accepted moves: 0.400000.
+    Number of archive updates: 26.
+    Fraction of archive updates in accepted moves: 0.325000.
+------
+TEMPERATURE: 0.058150
+    Group selection probabilities:
+        Component: 0.618601
+        Concentration: 0.381399
+    Number of accepted moves: 88.
+    Fraction of accepted moves: 0.440000.
+    Number of archive updates: 35.
+    Fraction of archive updates in accepted moves: 0.397727.
+------
+TEMPERATURE: 0.052335
+    Group selection probabilities:
+        Component: 0.536766
+        Concentration: 0.463234
+    Number of accepted moves: 103.
+    Fraction of accepted moves: 0.515000.
+    Number of archive updates: 25.
+    Fraction of archive updates in accepted moves: 0.242718.
+------
+TEMPERATURE: 0.047101
+    Group selection probabilities:
+        Component: 0.485347
+        Concentration: 0.514653
+    Number of accepted moves: 98.
+    Fraction of accepted moves: 0.490000.
+    Number of archive updates: 38.
+    Fraction of archive updates in accepted moves: 0.387755.
+------
+TEMPERATURE: 0.042391
+    Group selection probabilities:
+        Component: 0.562962
+        Concentration: 0.437038
+    Number of accepted moves: 90.
+    Fraction of accepted moves: 0.450000.
+    Number of archive updates: 22.
+    Fraction of archive updates in accepted moves: 0.244444.
+------
+TEMPERATURE: 0.038152
+    Group selection probabilities:
+        Component: 0.488749
+        Concentration: 0.511251
+    Number of accepted moves: 87.
+    Fraction of accepted moves: 0.435000.
+    Number of archive updates: 4.
+    Fraction of archive updates in accepted moves: 0.045977.
+------
+TEMPERATURE: 0.034337
+    Group selection probabilities:
+        Component: 0.521628
+        Concentration: 0.478372
+    Number of accepted moves: 91.
+    Fraction of accepted moves: 0.455000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.032967.
+------
+TEMPERATURE: 0.030903
+    Group selection probabilities:
+        Component: 0.418390
+        Concentration: 0.581610
+    Number of accepted moves: 89.
+    Fraction of accepted moves: 0.445000.
+    No archive update.
+------
+TEMPERATURE: 0.027813
+    Group selection probabilities:
+        Component: 0.473271
+        Concentration: 0.526729
+    Number of accepted moves: 79.
+    Fraction of accepted moves: 0.395000.
+    Number of archive updates: 9.
+    Fraction of archive updates in accepted moves: 0.113924.
+------
+TEMPERATURE: 0.025032
+    Group selection probabilities:
+        Component: 0.464202
+        Concentration: 0.535798
+    Number of accepted moves: 74.
+    Fraction of accepted moves: 0.370000.
+    Number of archive updates: 19.
+    Fraction of archive updates in accepted moves: 0.256757.
+------
+TEMPERATURE: 0.022528
+    Group selection probabilities:
+        Component: 0.629638
+        Concentration: 0.370362
+    Number of accepted moves: 63.
+    Fraction of accepted moves: 0.315000.
+    Number of archive updates: 24.
+    Fraction of archive updates in accepted moves: 0.380952.
+------
+TEMPERATURE: 0.020276
+    Group selection probabilities:
+        Component: 0.518085
+        Concentration: 0.481915
+    Number of accepted moves: 75.
+    Fraction of accepted moves: 0.375000.
+    Number of archive updates: 31.
+    Fraction of archive updates in accepted moves: 0.413333.
+------
+TEMPERATURE: 0.018248
+    Group selection probabilities:
+        Component: 0.506949
+        Concentration: 0.493051
+    Number of accepted moves: 64.
+    Fraction of accepted moves: 0.320000.
+    Number of archive updates: 13.
+    Fraction of archive updates in accepted moves: 0.203125.
+------
+TEMPERATURE: 0.016423
+    Group selection probabilities:
+        Component: 0.521209
+        Concentration: 0.478791
+    Number of accepted moves: 75.
+    Fraction of accepted moves: 0.375000.
+    Number of archive updates: 28.
+    Fraction of archive updates in accepted moves: 0.373333.
+------
+TEMPERATURE: 0.014781
+    Group selection probabilities:
+        Component: 0.442995
+        Concentration: 0.557005
+    Number of accepted moves: 64.
+    Fraction of accepted moves: 0.320000.
+    Number of archive updates: 15.
+    Fraction of archive updates in accepted moves: 0.234375.
+------
+TEMPERATURE: 0.013303
+    Group selection probabilities:
+        Component: 0.512644
+        Concentration: 0.487356
+    Number of accepted moves: 72.
+    Fraction of accepted moves: 0.360000.
+    Number of archive updates: 23.
+    Fraction of archive updates in accepted moves: 0.319444.
+------
+TEMPERATURE: 0.011973
+    Group selection probabilities:
+        Component: 0.551380
+        Concentration: 0.448620
+    Number of accepted moves: 62.
+    Fraction of accepted moves: 0.310000.
+    Number of archive updates: 12.
+    Fraction of archive updates in accepted moves: 0.193548.
+------
+TEMPERATURE: 0.010775
+    Group selection probabilities:
+        Component: 0.418323
+        Concentration: 0.581677
+    Number of accepted moves: 86.
+    Fraction of accepted moves: 0.430000.
+    Number of archive updates: 51.
+    Fraction of archive updates in accepted moves: 0.593023.
+------
+TEMPERATURE: 0.009698
+    Group selection probabilities:
+        Component: 0.491873
+        Concentration: 0.508127
+    Number of accepted moves: 74.
+    Fraction of accepted moves: 0.370000.
+    Number of archive updates: 56.
+    Fraction of archive updates in accepted moves: 0.756757.
+------
+TEMPERATURE: 0.008728
+    Group selection probabilities:
+        Component: 0.557072
+        Concentration: 0.442928
+    Number of accepted moves: 32.
+    Fraction of accepted moves: 0.160000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.062500.
+------
+TEMPERATURE: 0.007855
+    Group selection probabilities:
+        Component: 0.418986
+        Concentration: 0.581014
+    Number of accepted moves: 54.
+    Fraction of accepted moves: 0.270000.
+    Number of archive updates: 22.
+    Fraction of archive updates in accepted moves: 0.407407.
+------
+TEMPERATURE: 0.007070
+    Group selection probabilities:
+        Component: 0.413698
+        Concentration: 0.586302
+    Number of accepted moves: 57.
+    Fraction of accepted moves: 0.285000.
+    Number of archive updates: 16.
+    Fraction of archive updates in accepted moves: 0.280702.
+------
+TEMPERATURE: 0.006363
+    Group selection probabilities:
+        Component: 0.325648
+        Concentration: 0.674352
+    Number of accepted moves: 86.
+    Fraction of accepted moves: 0.430000.
+    Number of archive updates: 86.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.005726
+    Group selection probabilities:
+        Component: 0.397480
+        Concentration: 0.602520
+    Number of accepted moves: 79.
+    Fraction of accepted moves: 0.395000.
+    Number of archive updates: 79.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.005154
+    Group selection probabilities:
+        Component: 0.409984
+        Concentration: 0.590016
+    Number of accepted moves: 43.
+    Fraction of accepted moves: 0.215000.
+    Number of archive updates: 5.
+    Fraction of archive updates in accepted moves: 0.116279.
+------
+TEMPERATURE: 0.004638
+    Group selection probabilities:
+        Component: 0.405124
+        Concentration: 0.594876
+    Number of accepted moves: 49.
+    Fraction of accepted moves: 0.245000.
+    Number of archive updates: 35.
+    Fraction of archive updates in accepted moves: 0.714286.
+------
+TEMPERATURE: 0.004175
+    Group selection probabilities:
+        Component: 0.523861
+        Concentration: 0.476139
+    Number of accepted moves: 30.
+    Fraction of accepted moves: 0.150000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.066667.
+------
+TEMPERATURE: 0.003757
+    Group selection probabilities:
+        Component: 0.683882
+        Concentration: 0.316118
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.225000.
+    No archive update.
+------
+TEMPERATURE: 0.003381
+    Group selection probabilities:
+        Component: 0.467073
+        Concentration: 0.532927
+    Number of accepted moves: 54.
+    Fraction of accepted moves: 0.270000.
+    No archive update.
+------
+TEMPERATURE: 0.003043
+    Group selection probabilities:
+        Component: 0.439921
+        Concentration: 0.560079
+    Number of accepted moves: 24.
+    Fraction of accepted moves: 0.120000.
+    No archive update.
+------
+TEMPERATURE: 0.002739
+    Group selection probabilities:
+        Component: 0.498463
+        Concentration: 0.501537
+    Number of accepted moves: 42.
+    Fraction of accepted moves: 0.210000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.023810.
+------
+TEMPERATURE: 0.002465
+    Group selection probabilities:
+        Component: 0.522069
+        Concentration: 0.477931
+    Number of accepted moves: 32.
+    Fraction of accepted moves: 0.160000.
+    No archive update.
+------
+TEMPERATURE: 0.002219
+    Group selection probabilities:
+        Component: 0.445388
+        Concentration: 0.554612
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.225000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.022222.
+------
+TEMPERATURE: 0.001997
+    Group selection probabilities:
+        Component: 0.370374
+        Concentration: 0.629626
+    Number of accepted moves: 52.
+    Fraction of accepted moves: 0.260000.
+    No archive update.
+------
+TEMPERATURE: 0.001797
+    Group selection probabilities:
+        Component: 0.359644
+        Concentration: 0.640356
+    Number of accepted moves: 52.
+    Fraction of accepted moves: 0.260000.
+    No archive update.
+------
+TEMPERATURE: 0.001617
+    Group selection probabilities:
+        Component: 0.495707
+        Concentration: 0.504293
+    Number of accepted moves: 46.
+    Fraction of accepted moves: 0.230000.
+    No archive update.
+------
+TEMPERATURE: 0.001456
+    Group selection probabilities:
+        Component: 0.398710
+        Concentration: 0.601290
+    Number of accepted moves: 36.
+    Fraction of accepted moves: 0.180000.
+    No archive update.
+------
+TEMPERATURE: 0.001310
+    Group selection probabilities:
+        Component: 0.415614
+        Concentration: 0.584386
+    Insertion in the archive consecutively rejected 1000 times!
+    Stoping at iteration 149...
+------
+Number of temperatures: 64
+Total number of iterations: 12750
+Total acceptance ratio: 0.452392
+
+--- THE END ---
+
+Merging the archives of 3 parallel runs...
+Number of solutions in the merged archive: 2791
+Merged archive saved in file archive.json.
+
+Elapsed time: 12.563199 s

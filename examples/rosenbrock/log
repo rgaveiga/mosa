@@ -1,0 +1,2781 @@
+--- BEGIN: Evolving a solution ---
+
+Random seed: 0
+------
+Trying to load the archive from file archive.json...
+File archive.json not found or invalid! Initializing an empty archive...
+Done!
+Initializing with a random solution from scratch...
+Done!
+------
+Groups in the solution:
+======================
+
+    X:
+        Number of elements: 3
+        Sample space: continuous
+        Boundaries: (-100,100)
+        Selection probability: 1.000000
+        Trial move probabilities:
+            Change value: 1.0
+        Sort values: False
+        Maximum step size: 1.0
+------
+Objective weights: [1.0]
+------
+TEMPERATURE: 100.000000
+    Number of accepted moves: 50.
+    Fraction of accepted moves: 0.500000.
+    Number of archive updates: 50.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 90.000000
+    Number of accepted moves: 50.
+    Fraction of accepted moves: 0.500000.
+    Number of archive updates: 50.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 81.000000
+    Number of accepted moves: 46.
+    Fraction of accepted moves: 0.460000.
+    Number of archive updates: 46.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 72.900000
+    Number of accepted moves: 53.
+    Fraction of accepted moves: 0.530000.
+    Number of archive updates: 53.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 65.610000
+    Number of accepted moves: 28.
+    Fraction of accepted moves: 0.280000.
+    Number of archive updates: 26.
+    Fraction of archive updates in accepted moves: 0.928571.
+------
+TEMPERATURE: 59.049000
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.450000.
+    Number of archive updates: 37.
+    Fraction of archive updates in accepted moves: 0.822222.
+------
+TEMPERATURE: 53.144100
+    Number of accepted moves: 47.
+    Fraction of accepted moves: 0.470000.
+    Number of archive updates: 36.
+    Fraction of archive updates in accepted moves: 0.765957.
+------
+TEMPERATURE: 47.829690
+    Number of accepted moves: 42.
+    Fraction of accepted moves: 0.420000.
+    Number of archive updates: 29.
+    Fraction of archive updates in accepted moves: 0.690476.
+------
+TEMPERATURE: 43.046721
+    Number of accepted moves: 46.
+    Fraction of accepted moves: 0.460000.
+    Number of archive updates: 29.
+    Fraction of archive updates in accepted moves: 0.630435.
+------
+TEMPERATURE: 38.742049
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.390000.
+    Number of archive updates: 24.
+    Fraction of archive updates in accepted moves: 0.615385.
+------
+TEMPERATURE: 34.867844
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.450000.
+    Number of archive updates: 34.
+    Fraction of archive updates in accepted moves: 0.755556.
+------
+TEMPERATURE: 31.381060
+    Number of accepted moves: 48.
+    Fraction of accepted moves: 0.480000.
+    Number of archive updates: 30.
+    Fraction of archive updates in accepted moves: 0.625000.
+------
+TEMPERATURE: 28.242954
+    Number of accepted moves: 50.
+    Fraction of accepted moves: 0.500000.
+    Number of archive updates: 31.
+    Fraction of archive updates in accepted moves: 0.620000.
+------
+TEMPERATURE: 25.418658
+    Number of accepted moves: 58.
+    Fraction of accepted moves: 0.580000.
+    Number of archive updates: 14.
+    Fraction of archive updates in accepted moves: 0.241379.
+------
+TEMPERATURE: 22.876792
+    Number of accepted moves: 49.
+    Fraction of accepted moves: 0.490000.
+    Number of archive updates: 3.
+    Fraction of archive updates in accepted moves: 0.061224.
+------
+TEMPERATURE: 20.589113
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.410000.
+    No archive update.
+------
+TEMPERATURE: 18.530202
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.370000.
+    No archive update.
+------
+TEMPERATURE: 16.677182
+    Number of accepted moves: 42.
+    Fraction of accepted moves: 0.420000.
+    No archive update.
+------
+TEMPERATURE: 15.009464
+    Number of accepted moves: 46.
+    Fraction of accepted moves: 0.460000.
+    No archive update.
+------
+TEMPERATURE: 13.508517
+    Number of accepted moves: 49.
+    Fraction of accepted moves: 0.490000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.020408.
+------
+TEMPERATURE: 12.157665
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.390000.
+    No archive update.
+------
+TEMPERATURE: 10.941899
+    Number of accepted moves: 40.
+    Fraction of accepted moves: 0.400000.
+    No archive update.
+------
+TEMPERATURE: 9.847709
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.390000.
+    No archive update.
+------
+TEMPERATURE: 8.862938
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.370000.
+    No archive update.
+------
+TEMPERATURE: 7.976644
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.450000.
+    No archive update.
+------
+TEMPERATURE: 7.178980
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.380000.
+    No archive update.
+------
+TEMPERATURE: 6.461082
+    Number of accepted moves: 40.
+    Fraction of accepted moves: 0.400000.
+    No archive update.
+------
+TEMPERATURE: 5.814974
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.410000.
+    No archive update.
+------
+TEMPERATURE: 5.233476
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.350000.
+    No archive update.
+------
+TEMPERATURE: 4.710129
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.390000.
+    No archive update.
+------
+TEMPERATURE: 4.239116
+    Number of accepted moves: 47.
+    Fraction of accepted moves: 0.470000.
+    No archive update.
+------
+TEMPERATURE: 3.815204
+    Number of accepted moves: 41.
+    Fraction of accepted moves: 0.410000.
+    No archive update.
+------
+TEMPERATURE: 3.433684
+    Number of accepted moves: 45.
+    Fraction of accepted moves: 0.450000.
+    No archive update.
+------
+TEMPERATURE: 3.090315
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.380000.
+    No archive update.
+------
+TEMPERATURE: 2.781284
+    Number of accepted moves: 43.
+    Fraction of accepted moves: 0.430000.
+    No archive update.
+------
+TEMPERATURE: 2.503156
+    Number of accepted moves: 48.
+    Fraction of accepted moves: 0.480000.
+    No archive update.
+------
+TEMPERATURE: 2.252840
+    Number of accepted moves: 34.
+    Fraction of accepted moves: 0.340000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.029412.
+------
+TEMPERATURE: 2.027556
+    Number of accepted moves: 39.
+    Fraction of accepted moves: 0.390000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.025641.
+------
+TEMPERATURE: 1.824800
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.370000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.027027.
+------
+TEMPERATURE: 1.642320
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.350000.
+    No archive update.
+------
+TEMPERATURE: 1.478088
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.370000.
+    No archive update.
+------
+TEMPERATURE: 1.330279
+    Number of accepted moves: 35.
+    Fraction of accepted moves: 0.350000.
+    No archive update.
+------
+TEMPERATURE: 1.197252
+    Number of accepted moves: 44.
+    Fraction of accepted moves: 0.440000.
+    No archive update.
+------
+TEMPERATURE: 1.077526
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.380000.
+    No archive update.
+------
+TEMPERATURE: 0.969774
+    Number of accepted moves: 38.
+    Fraction of accepted moves: 0.380000.
+    No archive update.
+------
+TEMPERATURE: 0.872796
+    Number of accepted moves: 34.
+    Fraction of accepted moves: 0.340000.
+    No archive update.
+------
+TEMPERATURE: 0.785517
+    Number of accepted moves: 37.
+    Fraction of accepted moves: 0.370000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.027027.
+------
+TEMPERATURE: 0.706965
+    Number of accepted moves: 30.
+    Fraction of accepted moves: 0.300000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.066667.
+------
+TEMPERATURE: 0.636269
+    Number of accepted moves: 29.
+    Fraction of accepted moves: 0.290000.
+    No archive update.
+------
+TEMPERATURE: 0.572642
+    Number of accepted moves: 31.
+    Fraction of accepted moves: 0.310000.
+    No archive update.
+------
+TEMPERATURE: 0.515378
+    Number of accepted moves: 26.
+    Fraction of accepted moves: 0.260000.
+    No archive update.
+------
+TEMPERATURE: 0.463840
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.170000.
+    No archive update.
+------
+TEMPERATURE: 0.417456
+    Number of accepted moves: 32.
+    Fraction of accepted moves: 0.320000.
+    No archive update.
+------
+TEMPERATURE: 0.375710
+    Number of accepted moves: 18.
+    Fraction of accepted moves: 0.180000.
+    No archive update.
+------
+TEMPERATURE: 0.338139
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.230000.
+    No archive update.
+------
+TEMPERATURE: 0.304325
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.170000.
+    No archive update.
+------
+TEMPERATURE: 0.273893
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.170000.
+    No archive update.
+------
+TEMPERATURE: 0.246503
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.130000.
+    No archive update.
+------
+TEMPERATURE: 0.221853
+    Number of accepted moves: 23.
+    Fraction of accepted moves: 0.230000.
+    No archive update.
+------
+TEMPERATURE: 0.199668
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.120000.
+    No archive update.
+------
+TEMPERATURE: 0.179701
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.130000.
+    No archive update.
+------
+TEMPERATURE: 0.161731
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.140000.
+    No archive update.
+------
+TEMPERATURE: 0.145558
+    Number of accepted moves: 17.
+    Fraction of accepted moves: 0.170000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 0.117647.
+------
+TEMPERATURE: 0.131002
+    Number of accepted moves: 13.
+    Fraction of accepted moves: 0.130000.
+    No archive update.
+------
+TEMPERATURE: 0.117902
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.106112
+    Number of accepted moves: 21.
+    Fraction of accepted moves: 0.210000.
+    No archive update.
+------
+TEMPERATURE: 0.095500
+    Number of accepted moves: 10.
+    Fraction of accepted moves: 0.100000.
+    No archive update.
+------
+TEMPERATURE: 0.085950
+    Number of accepted moves: 10.
+    Fraction of accepted moves: 0.100000.
+    No archive update.
+------
+TEMPERATURE: 0.077355
+    Number of accepted moves: 14.
+    Fraction of accepted moves: 0.140000.
+    No archive update.
+------
+TEMPERATURE: 0.069620
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.062658
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.056392
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.050753
+    Number of accepted moves: 12.
+    Fraction of accepted moves: 0.120000.
+    No archive update.
+------
+TEMPERATURE: 0.045678
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.041110
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.036999
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.033299
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.029969
+    Number of accepted moves: 8.
+    Fraction of accepted moves: 0.080000.
+    No archive update.
+------
+TEMPERATURE: 0.026972
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.024275
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.021847
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.019663
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.017696
+    Number of accepted moves: 5.
+    Fraction of accepted moves: 0.050000.
+    No archive update.
+------
+TEMPERATURE: 0.015927
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.014334
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.012901
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.011611
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.010450
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    No archive update.
+------
+TEMPERATURE: 0.009405
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.008464
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.007618
+    Number of accepted moves: 3.
+    Fraction of accepted moves: 0.030000.
+    No archive update.
+------
+TEMPERATURE: 0.006856
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.006170
+    Number of accepted moves: 6.
+    Fraction of accepted moves: 0.060000.
+    No archive update.
+------
+TEMPERATURE: 0.005553
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.004998
+    No move accepted.
+------
+TEMPERATURE: 0.004498
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.004048
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.003644
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.003279
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.002951
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002656
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.002391
+    No move accepted.
+------
+TEMPERATURE: 0.002151
+    No move accepted.
+------
+TEMPERATURE: 0.001936
+    No move accepted.
+------
+TEMPERATURE: 0.001743
+    No move accepted.
+------
+TEMPERATURE: 0.001568
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.001412
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001270
+    Number of accepted moves: 4.
+    Fraction of accepted moves: 0.040000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 0.250000.
+------
+TEMPERATURE: 0.001143
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.001029
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000926
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000834
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.000750
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000675
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000608
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000547
+    No move accepted.
+------
+TEMPERATURE: 0.000492
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000443
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000399
+    No move accepted.
+------
+TEMPERATURE: 0.000359
+    No move accepted.
+------
+TEMPERATURE: 0.000323
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000291
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000262
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000235
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000212
+    No move accepted.
+------
+TEMPERATURE: 0.000191
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.000172
+    No move accepted.
+------
+TEMPERATURE: 0.000154
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000139
+    No move accepted.
+------
+TEMPERATURE: 0.000125
+    No move accepted.
+------
+TEMPERATURE: 0.000113
+    No move accepted.
+------
+TEMPERATURE: 0.000101
+    No move accepted.
+------
+TEMPERATURE: 0.000091
+    No move accepted.
+------
+TEMPERATURE: 0.000082
+    No move accepted.
+------
+TEMPERATURE: 0.000074
+    No move accepted.
+------
+TEMPERATURE: 0.000066
+    No move accepted.
+------
+TEMPERATURE: 0.000060
+    No move accepted.
+------
+TEMPERATURE: 0.000054
+    No move accepted.
+------
+TEMPERATURE: 0.000048
+    No move accepted.
+------
+TEMPERATURE: 0.000044
+    No move accepted.
+------
+TEMPERATURE: 0.000039
+    No move accepted.
+------
+TEMPERATURE: 0.000035
+    No move accepted.
+------
+TEMPERATURE: 0.000032
+    No move accepted.
+------
+TEMPERATURE: 0.000029
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000026
+    No move accepted.
+------
+TEMPERATURE: 0.000023
+    No move accepted.
+------
+TEMPERATURE: 0.000021
+    No move accepted.
+------
+TEMPERATURE: 0.000019
+    No move accepted.
+------
+TEMPERATURE: 0.000017
+    No move accepted.
+------
+TEMPERATURE: 0.000015
+    No move accepted.
+------
+TEMPERATURE: 0.000014
+    No move accepted.
+------
+TEMPERATURE: 0.000012
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000011
+    No move accepted.
+------
+TEMPERATURE: 0.000010
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000009
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000008
+    No move accepted.
+------
+TEMPERATURE: 0.000007
+    No move accepted.
+------
+TEMPERATURE: 0.000007
+    No move accepted.
+------
+TEMPERATURE: 0.000006
+    No move accepted.
+------
+TEMPERATURE: 0.000005
+    No move accepted.
+------
+TEMPERATURE: 0.000005
+    No move accepted.
+------
+TEMPERATURE: 0.000004
+    No move accepted.
+------
+TEMPERATURE: 0.000004
+    No move accepted.
+------
+TEMPERATURE: 0.000003
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000003
+    No move accepted.
+------
+TEMPERATURE: 0.000003
+    No move accepted.
+------
+TEMPERATURE: 0.000003
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    No archive update.
+------
+TEMPERATURE: 0.000002
+    No move accepted.
+------
+TEMPERATURE: 0.000002
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    No archive update.
+------
+TEMPERATURE: 0.000002
+    No move accepted.
+------
+TEMPERATURE: 0.000002
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    Number of accepted moves: 2.
+    Fraction of accepted moves: 0.020000.
+    Number of archive updates: 2.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000001
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Number of accepted moves: 1.
+    Fraction of accepted moves: 0.010000.
+    Number of archive updates: 1.
+    Fraction of archive updates in accepted moves: 1.000000.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    No move accepted.
+------
+TEMPERATURE: 0.000000
+    Insertion in the archive consecutively rejected 10000 times!
+    Stoping at iteration 38...
+------
+Number of temperatures: 802
+Total number of iterations: 80139
+Total acceptance ratio: 0.032019
+
+--- THE END ---
+
+Elapsed time: 10.436653 s
